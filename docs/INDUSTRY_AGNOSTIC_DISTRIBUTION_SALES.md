@@ -26,6 +26,7 @@ Parallels & Meridians must serve any industry through a configurable shared doma
 - Construction: site-level allocation, contractor requests and project-linked materials.
 - Hospitality: property/room/site stock, consumption and replenishment.
 - Retail/wholesale: multi-store replenishment, dealer price lists and returns.
+- Pharmaceutical and medical distribution: medicine/medical product identifiers, dosage form/strength where applicable, batch/lot and expiry, FEFO, quarantine/returns, recalls, storage and temperature exceptions, authorization checks, and auditable shop-to-distributor fulfillment. Regulated medicine workflows must remain disabled until country-specific legal, licensing, traceability, privacy and distribution requirements are met; do not assume the platform is a certified pharmacy or pharmaceutical GDP system.
 These extensions are examples, not mandatory fields for every tenant. Regulated goods require jurisdiction-specific compliance design.
 
 ## Existing module mapping
@@ -38,7 +39,7 @@ These extensions are examples, not mandatory fields for every tenant. Regulated 
 - M18: suppliers, replenishment and purchasing; sales-order lifecycle must be coordinated with M14/M17/M24 rather than conflated with purchase orders.
 - M20: dispatch and delivery scheduling.
 - M21: mobile delivery execution, proof of delivery and receipt.
-- M24: product catalogue, multi-location stock, variants, batch/serial optional extensions, movements and transfers.
+- M24: product catalogue, multi-location stock, variants, batch/serial optional extensions, expiry/FEFO, quarantine, recall-linked stock, movements and transfers.
 - M26: scoped shop/dealer/customer portal.
 - M27: shortage/order alerts, tasks, reminders, escalations and automation.
 - M28: relevant commerce, shipping and messaging integrations.
@@ -51,8 +52,9 @@ These extensions are examples, not mandatory fields for every tenant. Regulated 
 3. Sales order, stock allocation, delivery task, receipt confirmation and invoice status remain linked and auditable.
 4. Partial shipment, backorder, returns and stock discrepancies have defined statuses and inventory ledger entries.
 5. Owned branches and independent dealers have isolated, relationship-scoped access; no cross-tenant leakage.
-6. Battery tenant can enable serial/warranty fields while food tenant can enable lot/expiry fields without affecting unrelated tenants.
-7. Mobile offline retries do not duplicate orders or movements; permissions, quantity precision and concurrency are tested.
+6. Battery tenant can enable serial/warranty fields, food tenant can enable lot/expiry fields, and medical/pharmaceutical tenant can enable batch/expiry/recall/authorization controls without affecting unrelated tenants.
+7. For regulated medicines, shipment is blocked when authorization, quarantine, recall, expiry or required traceability checks fail; do not claim regulatory certification without evidence.
+8. Mobile offline retries do not duplicate orders or movements; permissions, quantity precision and concurrency are tested.
 
 ## Pilot validation questions
 Clarify whether the battery company's dealers are owned or independent; whether sales representatives enter orders; whether pricing, invoicing, returns, serials/warranty, credit terms, delivery routing and app-store distribution are needed. Do not assume any unconfirmed feature is an explicit customer request.
