@@ -91,3 +91,17 @@ For each: realistic content, empty/loading/error states, keyboard and touch inte
 
 ## Current status
 Information architecture and wireframe specification drafted. Static conceptual dashboard sketch discussed in chat. No full interactive prototype, approved high-fidelity UI, or production implementation yet.
+
+
+## Subscription-aware feature discovery and locks
+- Plans (working names, pricing and entitlement mapping pending approval): Evolve, Elite, Enterprise, Eminence.
+- Define one centrally managed entitlement catalogue keyed by stable feature IDs; include module, capability, allowed plans, optional usage limits, add-ons, trial/override rules, dependencies and localized upgrade descriptions.
+- Platform admin can configure plans, plan-feature mapping, prices, limits, visibility, trial periods and add-ons through authorized dashboard controls. Never hardcode customer-facing plan availability into individual screens.
+- All web, PWA and packaged mobile clients consume the same effective entitlement API and render consistent states: included, locked, trial, limit reached, temporarily unavailable.
+- In navigation, module tiles, feature actions and configuration panels, show unavailable features as discoverable with a subtle translucent lock icon, restrained reduced emphasis and a required-plan label where useful. Do not confuse locked features with permission-denied features.
+- Clicking an upsell-eligible locked item opens an accessible explanation: feature benefits, current plan, required plan, comparison, and upgrade action; preserve the user's context after upgrade.
+- Hide or omit controls that expose sensitive or unauthorized resources; do not reveal data simply to upsell. Permission failures are separate from subscription entitlements.
+- Enforce entitlements and limits server-side for APIs, background jobs, integrations and AI usage, not only in the interface. Define predictable behavior for downgrades, expired trials, over-limit states and grandfathered subscriptions.
+- Ensure lock icons have text labels or accessible names, keyboard focus, sufficient contrast, and appropriate mobile touch targets; translucency must not make information unreadable.
+- Billing lifecycle and upgrade flows integrate with M06, with plan administration via the super-admin dashboard and organization subscription management via tenant settings.
+- Wireframe acceptance: change plan in preview; verify locked/unlocked states across desktop and mobile; confirm upgrade modal, backend denial, downgrade behavior, localization, and separate RBAC outcomes.
