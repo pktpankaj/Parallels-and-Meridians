@@ -1,0 +1,37 @@
+# Codex Engineering Contract — Parallels & Meridians
+
+This file is a standing instruction for Codex across all 40 modules. Read it before planning or editing any module.
+
+## Product objective
+Build Parallels & Meridians as a premium international, enterprise-class, multi-tenant Business Operating System. Benchmark the ambition for depth, polish, reliability, automation and extensibility against established enterprise suites such as Salesforce and SAP, without claiming feature parity or certification. All 40 modules remain in scope. This is a new product; do not claim unimplemented functionality exists.
+
+## Non-negotiable quality bar
+- Never deliver basic/mid-tier CRUD as a completed module, toy examples, mock-only dashboards, disconnected screens or fake integrations.
+- Build the complete defined business workflow with appropriate enterprise UI (Kanban, scheduling, dispatch, timeline, advanced grids, dashboards) and role-specific experiences. Do not force Kanban where it does not fit.
+- Include automation, approvals, notifications, escalations, configurable stages/rules, exception paths, bulk actions, audit, accessibility and five launch languages (FR, EN, ES, IT, DE).
+- Mobile-first where operationally relevant: installable PWA, offline-safe workflows, push where supported, camera/barcode features as required. Validate whether native store apps are required.
+- Multi-tenant isolation, least-privilege RBAC, MFA/verification via shared identity, strong validation, transactional integrity, idempotency, indexed queries, pagination, caching, queues, monitoring and performance testing.
+- AI features must have tenant-safe scoped tools, approval boundaries, audit, human oversight, retry and cost limits.
+- A feature is done only when real end-to-end workflows, failures and permissions are tested. Explicitly document any blocked dependency; do not pretend it is operational.
+
+## Reuse the shared platform; do not repeatedly rebuild infrastructure
+- M01 owns architecture, CI/CD and foundational conventions.
+- M02 owns authentication, verification, MFA and identity.
+- M03/M04 own organizations, tenant boundaries, authorization and panels.
+- M05 owns localization.
+- M06 owns subscriptions and Stripe integration.
+- M07 owns shared files, events, notifications, audit, queues and support primitives.
+- Other modules must integrate with these shared services instead of implementing parallel systems.
+- When a dependency is not yet implemented, define a stable interface and integration test/contract, and mark the end-to-end flow pending rather than building a fake substitute.
+
+## Locked stack and services
+Python, Django, Django REST Framework, Django Unfold for admin, HTMX and Tailwind for SaaS UX, selective React for genuinely complex views, MySQL 8.4 LTS, Redis/Celery, S3-compatible file storage, external AI APIs, Google OR-Tools, Nginx, GitHub/GitHub Actions, Codex CLI on Mac. Stripe for payments. OVHcloud for hosting; exact hosting plan not yet selected. Do not switch to Rust or Laravel for the core without explicit approval.
+
+## Industry independence
+No hardcoded rice, batteries, medicine or other default product names. Configurable product code/SKU, name, unit, quantities, locations, dealers, shops, agencies and stock-to-delivery workflows. Optional battery serial/warranty, food batch/expiry, pharmacy batch/recall/authorization safeguards, etc. Regulated medicine workflows require jurisdiction-specific compliance validation before enabling.
+
+## One consolidated module prompt — execution discipline
+For each module: inspect repository and prior specifications; produce an implementation plan; implement models, migrations, services, APIs, UI, automation, mobile, permissions, audit and integrations; add comprehensive tests; run checks and fix issues; document remaining gaps and provide an honest completion report. Use a feature branch/PR when feasible. Never claim enterprise readiness based solely on code generation or a passing unit test.
+
+## Premium brand
+Always use the public name Parallels & Meridians, tagline “Your People. Your Work. One Platform.” and coherent design tokens navy #17243A, lavender #7775D8, off-white #F8F9FC. Prioritize exceptional customer experience and commercial value; infrastructure work should be bounded and justified by real security, reliability, capacity or compliance needs.
