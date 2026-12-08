@@ -2,6 +2,25 @@
 
 This file is a standing instruction for Codex across all 40 modules. Read it before planning or editing any module.
 
+
+## Mandatory development execution methodology
+
+Before beginning any implementation, read and follow [docs/DEVELOPMENT_EXECUTION_PROTOCOL.md](docs/DEVELOPMENT_EXECUTION_PROTOCOL.md). It is the project's adopted **Universal Subagent Delegation & Accelerated Development Protocol** and applies to all 40 modules, shared infrastructure, the public website, mobile experiences, integrations and release work.
+
+**Required execution method:** VERIFY → REUSE → DELEGATE → PARALLELIZE → IMPLEMENT → INTEGRATE → TEST → DELIVER.
+
+- The lead orchestrator is accountable for actual implementation, integration, end-to-end verification and Git delivery, not merely plans or delegation.
+- Verify current repository, branch, SHA and working tree; reuse existing code, architecture, contracts, components and valid acceptance evidence before changing anything.
+- Delegate independent implementation work to real subagents **when supported and useful**, with explicit file ownership, dependencies, acceptance criteria and test requirements. Roles may cover architecture, backend, frontend/UX, integrations, QA/security/performance and DevOps. Do not invent subagent activity or spawn unnecessary agents.
+- Parallelize independent tasks without concurrent edits to shared files; establish interfaces first and integrate continuously. If subagents are unavailable, execute substantial integrated batches sequentially.
+- Deliver complete functional workflows (UI, APIs, persistence, authorization, validation, errors, feedback, integrations and tests); no fake buttons, placeholders or mock-only completion claims.
+- Continue through related unfinished requirements within available execution capacity. Routine checks, commits and passing tests are checkpoints, not automatic stop conditions.
+- Use focused tests and meaningful integration/regression/browser acceptance; report only tests actually run and results actually observed.
+- Optimize time, credits, compute and storage by avoiding redundant discovery, duplicate builds, unnecessary worktrees and excessive documentation.
+- Existing production data, shared OVHcloud websites, DNS, SSL, mail and unrelated services must remain intact. Production deployment, destructive changes and rollback must follow the approved scope and release safeguards.
+- Report actual changed files, agents used, tests, browser evidence, Git SHA, commit/push/deployment status, verified gaps and genuine blockers. Distinguish implemented, tested, committed, deployed and owner-verified.
+- This methodology complements the product quality and architecture requirements in this file. Where execution speed conflicts with tenant isolation, security, production safety or truthful verification, those essential controls still apply.
+
 ## Product objective
 Build Parallels & Meridians as a premium international, enterprise-class, multi-tenant Business Operating System. Benchmark the ambition for depth, polish, reliability, automation and extensibility against established enterprise suites such as Salesforce and SAP, without claiming feature parity or certification. All 40 modules remain in scope. This is a new product; do not claim unimplemented functionality exists.
 
