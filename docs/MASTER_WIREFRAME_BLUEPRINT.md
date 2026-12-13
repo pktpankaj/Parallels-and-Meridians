@@ -105,3 +105,9 @@ Information architecture and wireframe specification drafted. Static conceptual 
 - Ensure lock icons have text labels or accessible names, keyboard focus, sufficient contrast, and appropriate mobile touch targets; translucency must not make information unreadable.
 - Billing lifecycle and upgrade flows integrate with M06, with plan administration via the super-admin dashboard and organization subscription management via tenant settings.
 - Wireframe acceptance: change plan in preview; verify locked/unlocked states across desktop and mobile; confirm upgrade modal, backend denial, downgrade behavior, localization, and separate RBAC outcomes.
+
+## PnM Talent naming update
+- Customer-facing navigation: **PnM Talent** (replaces Community).
+- PnM Talent includes M36 Membership, M37 Professional Profiles & Directory, M38 Communities & Messaging, M39 Events/Learning/Mentoring, and M40 Member Benefits & Administration.
+- Maintain separate one-time membership entitlement and billing from the four BOS subscription plans, with optional purchase alongside a business subscription.
+- Use PnM Talent in new wireframes, mobile navigation, member onboarding and pricing pages; legacy module identifiers remain M36–M40.
