@@ -28,3 +28,11 @@ Parallels & Meridians is a premium international technology brand and Business O
 
 ## Delivery policy
 Foundational engineering and CI/CD are necessary but bounded workstreams, not perpetual product milestones. Deliver demonstrable customer value early, starting with connected mobile stock-to-delivery and sales workflows validated by prospective distribution customers. Scale infrastructure when evidence warrants it. Website, brand experience, quality, security and onboarding develop alongside modules.
+
+## PnM Talent product naming and commercial separation
+- **PnM Talent** is the approved customer-facing name for the professional networking, talent discovery and membership ecosystem formerly labeled Community.
+- PnM Talent covers existing modules M36–M40; do not add a 41st module or change the locked module count.
+- Keep the Business Operating System branded **Parallels & Meridians — Connected Work**; PnM Talent is a named product area within the same platform.
+- PnM Talent individual membership: proposed **€250 one-time**, commercially separate from Evolve, Elite, Enterprise and Eminence; also purchasable alongside a SaaS subscription, without automatic bundling.
+- Shared identity is allowed, but separate membership entitlements and billing records must be enforced. Corporate bundles may be considered later, not assumed.
+- Replace customer-facing references to “Community” with “PnM Talent” in marketing, navigation and future wireframes; technical/domain labels may remain stable for migration compatibility.
