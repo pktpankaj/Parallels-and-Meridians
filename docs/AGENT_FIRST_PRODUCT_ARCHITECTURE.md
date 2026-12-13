@@ -33,3 +33,6 @@ Dealer stock falls below a configured threshold → Inventory Agent assesses rep
 
 ## Related plans
 Read alongside docs/MASTER_WIREFRAME_BLUEPRINT.md, docs/AI_WORKFORCE_REQUIREMENTS.md, docs/AI_RECRUITMENT_AND_AGENTS_TODO.md and docs/DEVELOPMENT_EXECUTION_PROTOCOL.md.
+
+## Governing product north star — all 40 modules
+**The platform is an agent-first operating layer for real businesses, not merely 40 bundled SaaS applications.** Each relevant module must enable human operation, AI assistance and governed agent execution; expose safe domain actions; support cross-module business outcomes; and be evaluated against measurable customer value. Remain model-agnostic and preserve human supervision and manual fallback. This principle is mandatory from M01 onward and is referenced by root AGENTS.md.
