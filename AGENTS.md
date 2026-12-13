@@ -54,3 +54,18 @@ For each module: inspect repository and prior specifications; produce an impleme
 
 ## Premium brand
 Always use the public name Parallels & Meridians, tagline “Your People. Your Work. One Platform.” and coherent design tokens navy #17243A, lavender #7775D8, off-white #F8F9FC. Prioritize exceptional customer experience and commercial value; infrastructure work should be bounded and justified by real security, reliability, capacity or compliance needs.
+
+## Non-negotiable north star — agent-first operating layer
+
+**Parallels & Meridians — Connected Work is an agent-first operating layer for real businesses, not a bundle of 40 traditional SaaS applications.** This principle governs architecture, product design, module specifications, implementation and acceptance across **all 40 modules**.
+
+For every module and workflow:
+- Design three coherent operating modes where relevant: human-operated, AI-assisted and permissioned agent-executed; retain complete human control.
+- Expose reliable, tenant-isolated domain data and validated business actions through stable, permission-checked service/tool contracts that agents can use across modules.
+- Design for end-to-end business outcomes, including cross-module orchestration, state, approvals, retries, audit, exception handling and measurable results—not merely CRUD screens or a chatbot.
+- Use model-agnostic AI integration; avoid dependency on a single LLM provider. Keep core business rules and records deterministic, versioned and testable.
+- Require agent identity, delegated authority, least privilege, policy checks, transparent activity and human approval for consequential actions.
+- Make AI useful in the actual work surface, with supervision, override and graceful manual fallback. Never label unimplemented agents as production-ready.
+- Evaluate module completeness against at least one realistic connected workflow and measurable business outcome, not only isolated UI or API tests.
+
+See [docs/AGENT_FIRST_PRODUCT_ARCHITECTURE.md](docs/AGENT_FIRST_PRODUCT_ARCHITECTURE.md) for the architecture decision and related agent governance backlogs.
