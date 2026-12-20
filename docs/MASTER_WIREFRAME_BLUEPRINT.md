@@ -122,3 +122,6 @@ Information architecture and wireframe specification drafted. Static conceptual 
 - Reinterpret visual sequence canvases, guided campaign setup, unified conversations, templates, contextual editing panels and actionable reporting using **our own** premium Parallels & Meridians design system. Avoid copying external UI or assets.
 - Carry reusable interaction primitives across relevant modules and desktop/mobile experiences; preserve agent-first workflow execution, permissions, approvals, subscription locks and manual fallback.
 - UI inspiration is approved; prototype and implementation are not yet completed.
+
+## Canonical 40-module screen and subscreen inventory (2026-12-20)
+The complete screen-level information architecture, module-by-module subscreens, shared design families, navigation, agent-first UX contract, prototype gates and acceptance standard are now in **[MASTER_SCREEN_SUBSCREEN_ARCHITECTURE.md](MASTER_SCREEN_SUBSCREEN_ARCHITECTURE.md)**. Treat it as the primary current screen inventory, with this blueprint as background and shared interaction guidance. These are specifications, **not approved high-fidelity visuals or implemented interfaces**. Use PnM Talent as the customer-facing name and verify the owner-confirmed final Connected Work logo assets before implementation.
