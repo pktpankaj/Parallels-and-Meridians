@@ -108,3 +108,6 @@ Tenant-scoped canonical domain objects: Contact, Organization/Account, ProspectS
 ## Development instruction
 
 When implementing M14, M27, M28, M29 or M30, Codex must read this backlog **alongside**, not instead of, the module specifications and existing requirements. Prioritize a verified Release A end-to-end sales journey before advanced enrichment/agents; distinguish planned, implemented, tested, committed and deployed capabilities in reporting.
+
+## UI/UX design reference — approved
+Read [LEMLIST_UI_UX_INSPIRATION.md](LEMLIST_UI_UX_INSPIRATION.md) before M14/M27/M29/M30 design and implementation. It documents reference patterns from lemlist for campaign canvases, guided launch, unified inbox, template library, actionable reporting and contextual AI, adapted into an original Parallels & Meridians cross-platform UX. Complete its prototype and acceptance checks rather than copying external screens.
