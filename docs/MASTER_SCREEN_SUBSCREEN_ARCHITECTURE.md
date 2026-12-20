@@ -609,3 +609,9 @@ Do not mark **Design approved** before actual review of high-fidelity visuals an
 - [DEVELOPMENT_EXECUTION_PROTOCOL.md](DEVELOPMENT_EXECUTION_PROTOCOL.md) — implementation and QA standard.
 
 **Status at authoring:** canonical information architecture defined across all 40 modules; **high-fidelity screens and interactive prototypes remain to be designed and owner-reviewed**.
+
+## Airtable + Notion-inspired shared workspace patterns (2026-12-20)
+- The full approved research-to-module mapping is at [AIRTABLE_NOTION_CAPABILITY_ADAPTATION.md](AIRTABLE_NOTION_CAPABILITY_ADAPTATION.md); the detailed original UI/UX design contract is at [AIRTABLE_NOTION_UI_UX_REFERENCE.md](AIRTABLE_NOTION_UI_UX_REFERENCE.md).
+- Extend M01/M07 shared screen families with saved multi-view record grids, linked canonical records, safe custom-field/interface composition, rich block document editor, verified knowledge hub, comments/mentions and grounded contextual AI.
+- Representative new prototype screens **D01–D08** expand the G0/G1 foundation; do not design a separate data app, Notion clone or 41st module. Preserve business domain invariants, server-enforced permissions and tenant isolation.
+- All additions are documented requirements and proposed designs, **not approved high-fidelity visuals or implemented software**.
