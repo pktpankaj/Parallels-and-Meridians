@@ -116,3 +116,9 @@ Information architecture and wireframe specification drafted. Static conceptual 
 - M14 CRM surfaces an advanced **Sales Engagement Studio**: Prospects, Intent Signals, Campaign Builder, Unified Inbox, Revenue Agents and Performance views. M27 provides the reusable sequence/workflow and email builder; M28/M29/M30 provide integrations, analytics and governed AI.
 - Include sequence canvas, prospect/contact workspace, conversation detail, agent action preview, sending permissions, opt-out visibility and campaign performance across desktop and mobile.
 - Detailed scope and 25-capability priority mapping: **[LEMLIST_SALES_ENGAGEMENT_TODO.md](LEMLIST_SALES_ENGAGEMENT_TODO.md)**. These are design requirements, not implemented interfaces.
+
+## lemlist UI/UX inspiration — approved reference for sales engagement
+- Study the interaction patterns in [LEMLIST_UI_UX_INSPIRATION.md](LEMLIST_UI_UX_INSPIRATION.md) when designing M14 Sales Engagement Studio, M27 workflow/form/email builders, M29 reporting and M30 contextual agent interfaces.
+- Reinterpret visual sequence canvases, guided campaign setup, unified conversations, templates, contextual editing panels and actionable reporting using **our own** premium Parallels & Meridians design system. Avoid copying external UI or assets.
+- Carry reusable interaction primitives across relevant modules and desktop/mobile experiences; preserve agent-first workflow execution, permissions, approvals, subscription locks and manual fallback.
+- UI inspiration is approved; prototype and implementation are not yet completed.
