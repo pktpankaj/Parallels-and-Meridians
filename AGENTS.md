@@ -69,3 +69,6 @@ For every module and workflow:
 - Evaluate module completeness against at least one realistic connected workflow and measurable business outcome, not only isolated UI or API tests.
 
 See [docs/AGENT_FIRST_PRODUCT_ARCHITECTURE.md](docs/AGENT_FIRST_PRODUCT_ARCHITECTURE.md) for the architecture decision and related agent governance backlogs.
+
+## Mandatory UX/screen architecture reference (40 modules)
+Before creating or modifying end-user module screens, read **[docs/MASTER_SCREEN_SUBSCREEN_ARCHITECTURE.md](docs/MASTER_SCREEN_SUBSCREEN_ARCHITECTURE.md)** and the linked master wireframe/design specifications. Preserve the canonical shared screen families, role/plan states, agent-first human/AI/agent interactions, cross-platform patterns and module-to-subscreens mapping; refine it when validated requirements change. Do not equate the screen inventory with approved visual designs or shipped UI. First build an original M01 shared design system and responsive app shell; then implement each module's complete workflows and verify screens with browser/mobile evidence.
