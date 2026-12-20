@@ -37,3 +37,6 @@ Adapt the functional patterns of specialized AI sales, calling, revenue operatio
 
 ## Relationship to other requirements
 Retain all 40 locked modules, existing hospitality/field-service features, all 22 field-service optimization capabilities, and the enterprise-grade automated UI standard. This document supplements—not replaces—the comprehensive project master and module roadmap.
+
+## Sales Engagement Studio implementation cross-reference (approved)
+The detailed 25-capability sales prospecting, campaign, multichannel inbox, enrichment, MCP and revenue-agent requirements are mapped in **[LEMLIST_SALES_ENGAGEMENT_TODO.md](LEMLIST_SALES_ENGAGEMENT_TODO.md)**. Treat this as a refinement of M14/M27/M28/M29/M30 scope, not a 41st module or a second agent platform. Build a verified lead-to-opportunity Release A before deeper autonomous outreach. Status: approved requirements, not implemented.
