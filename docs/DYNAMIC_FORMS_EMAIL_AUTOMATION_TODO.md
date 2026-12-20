@@ -33,3 +33,6 @@ Additional integration: M04, M05, M06, M09, M14, M26, M28, M29, M30, M32, M36–
 - [ ] Distinguish transactional vs marketing messages, enforce lawful consent/opt-outs, protect personal data and avoid unsolicited bulk email.
 - [ ] Manual, AI-assisted and permissioned agent-executed modes with human supervision and fallback.
 - [ ] Include accessibility, mobile performance, tenant isolation, abuse prevention, provider outage recovery and end-to-end regression tests.
+
+## Sales Engagement Studio extension (approved)
+For M27 campaign sequences, CRM-triggered forms, email templates, deliverability and inbox functionality, read **[LEMLIST_SALES_ENGAGEMENT_TODO.md](LEMLIST_SALES_ENGAGEMENT_TODO.md)** alongside this document. It specifies 25 sales engagement capabilities, staged P0/P1/P2, with primary M27 orchestration and M14 CRM workspace ownership. **Reuse these shared builders and services; do not build a parallel email/sequence engine.** Status: approved backlog, not implemented.
