@@ -36,3 +36,6 @@ Additional integration: M04, M05, M06, M09, M14, M26, M28, M29, M30, M32, M36–
 
 ## Sales Engagement Studio extension (approved)
 For M27 campaign sequences, CRM-triggered forms, email templates, deliverability and inbox functionality, read **[LEMLIST_SALES_ENGAGEMENT_TODO.md](LEMLIST_SALES_ENGAGEMENT_TODO.md)** alongside this document. It specifies 25 sales engagement capabilities, staged P0/P1/P2, with primary M27 orchestration and M14 CRM workspace ownership. **Reuse these shared builders and services; do not build a parallel email/sequence engine.** Status: approved backlog, not implemented.
+
+## UI inspiration cross-reference
+Use [LEMLIST_UI_UX_INSPIRATION.md](LEMLIST_UI_UX_INSPIRATION.md) for the visual form/email/sequence builder, template picker, contextual inspector, preview, publish and campaign status interaction guidelines. Reuse shared M07/M27 components across tenants; do not copy lemlist UI assets or introduce a second workflow canvas implementation.
