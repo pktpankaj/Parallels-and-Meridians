@@ -111,3 +111,8 @@ Information architecture and wireframe specification drafted. Static conceptual 
 - PnM Talent includes M36 Membership, M37 Professional Profiles & Directory, M38 Communities & Messaging, M39 Events/Learning/Mentoring, and M40 Member Benefits & Administration.
 - Maintain separate one-time membership entitlement and billing from the four BOS subscription plans, with optional purchase alongside a business subscription.
 - Use PnM Talent in new wireframes, mobile navigation, member onboarding and pricing pages; legacy module identifiers remain M36–M40.
+
+## Sales Engagement Studio — approved workspace extension
+- M14 CRM surfaces an advanced **Sales Engagement Studio**: Prospects, Intent Signals, Campaign Builder, Unified Inbox, Revenue Agents and Performance views. M27 provides the reusable sequence/workflow and email builder; M28/M29/M30 provide integrations, analytics and governed AI.
+- Include sequence canvas, prospect/contact workspace, conversation detail, agent action preview, sending permissions, opt-out visibility and campaign performance across desktop and mobile.
+- Detailed scope and 25-capability priority mapping: **[LEMLIST_SALES_ENGAGEMENT_TODO.md](LEMLIST_SALES_ENGAGEMENT_TODO.md)**. These are design requirements, not implemented interfaces.
