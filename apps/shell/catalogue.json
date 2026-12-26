@@ -1,0 +1,663 @@
+[
+ {
+  "code": "M01",
+  "name": "Project Setup & Architecture",
+  "area": "Platform Engineering",
+  "label": "Design system",
+  "screens": [
+   "Application shell",
+   "Design system studio",
+   "Component showcase",
+   "Developer diagnostics",
+   "Feature inventory"
+  ],
+  "subscreens": "Shell variants and role switching; component states and tokens; breakpoint previews; accessibility review; feature routing/flag register.",
+  "journey": "Desktop, tablet, mobile shell; app navigation; agent action shell; permission and entitlement exemplars."
+ },
+ {
+  "code": "M02",
+  "name": "Authentication & Identity",
+  "area": "Identity",
+  "label": "Access",
+  "screens": [
+   "Sign in",
+   "Registration/invitation",
+   "MFA",
+   "Account security",
+   "Sessions & devices",
+   "Recovery"
+  ],
+  "subscreens": "SSO entry; passwordless/password reset; MFA setup/recovery; profile security; revoke session; security events.",
+  "journey": "User accepts invite → enrolls MFA → joins allowed organization; unauthorized states."
+ },
+ {
+  "code": "M03",
+  "name": "Multi-Tenancy & Organizations",
+  "area": "Organization",
+  "label": "Organization",
+  "screens": [
+   "Organization switcher",
+   "Organization overview",
+   "Company profile",
+   "Locations/branches",
+   "Departments",
+   "Tenant administration"
+  ],
+  "subscreens": "Create/join company; switch context; branches/teams hierarchy; data residency/retention settings; organization billing linkage; tenant isolation diagnostics.",
+  "journey": "Switch tenant without leaking context or access; configurable business hierarchy."
+ },
+ {
+  "code": "M04",
+  "name": "Roles, Permissions & Panels",
+  "area": "Governance",
+  "label": "Permissions",
+  "screens": [
+   "Roles list",
+   "Role editor",
+   "Permission matrix",
+   "Access requests",
+   "Approval policies",
+   "Role panels"
+  ],
+  "subscreens": "Policy simulator; user assignments; conditional scopes; delegated agent permissions; permission-denied view; audit diffs.",
+  "journey": "Role change revokes UI/API/tool access; human approval gate."
+ },
+ {
+  "code": "M05",
+  "name": "Multilingual & International Settings",
+  "area": "Localization",
+  "label": "Localization",
+  "screens": [
+   "Locale dashboard",
+   "Languages",
+   "Translation workspace",
+   "Currency & tax locales",
+   "Regional settings"
+  ],
+  "subscreens": "Translation keys and review; language fallback; time zone/date settings; regional formatting preview; RTL readiness assessment; translation publishing.",
+  "journey": "FR/EN/ES/IT/DE across screen, forms, messages and exports."
+ },
+ {
+  "code": "M06",
+  "name": "Subscription & Billing Engine",
+  "area": "Billing",
+  "label": "Subscription",
+  "screens": [
+   "Plan catalogue",
+   "Plan comparison",
+   "Subscription overview",
+   "Usage & credits",
+   "Billing history",
+   "Platform pricing console"
+  ],
+  "subscreens": "Trial/upgrade/downgrade; accessible locked-feature explanation; Stripe checkout/portal; invoice detail; metering; feature-entitlement editor.",
+  "journey": "Plan change → entitlement and usage enforcement → consistent cross-device locks."
+ },
+ {
+  "code": "M07",
+  "name": "Shared Platform Services",
+  "area": "Shared services",
+  "label": "Services",
+  "screens": [
+   "Global search",
+   "Notifications center",
+   "Task/approval inbox",
+   "Document library",
+   "Activity/audit",
+   "Workspace preferences"
+  ],
+  "subscreens": "Search result permissions; notification settings; files preview/version; attachment/share; user task delegation; event trail; cross-module agent job status.",
+  "journey": "One shared cross-module notification, task, file and audit substrate."
+ },
+ {
+  "code": "M08",
+  "name": "HRMS Core People",
+  "area": "People",
+  "label": "HR",
+  "screens": [
+   "People dashboard",
+   "Employee directory",
+   "Employee profile",
+   "Teams/organization chart",
+   "HR documents",
+   "HR settings"
+  ],
+  "subscreens": "Employee timeline, compensation protected tab, skills, emergency contacts, documents, leave overview; custom fields; restricted access.",
+  "journey": "Create employee with tenant isolation and role-specific data visibility."
+ },
+ {
+  "code": "M09",
+  "name": "Recruitment & ATS",
+  "area": "Hiring",
+  "label": "Recruitment",
+  "screens": [
+   "Hiring overview",
+   "Vacancies",
+   "Candidate pipeline",
+   "Candidate profile",
+   "Interview center",
+   "Talent pools",
+   "Recruiting analytics"
+  ],
+  "subscreens": "Job posting/editor; application details; scorecards; structured AI interview invitation; evidence review; interview scheduling; decision log; candidate privacy controls.",
+  "journey": "Vacancy → candidate → optional AI screening → human decision → M10 onboarding."
+ },
+ {
+  "code": "M10",
+  "name": "Employee Lifecycle",
+  "area": "People operations",
+  "label": "Lifecycle",
+  "screens": [
+   "Lifecycle overview",
+   "Onboarding journeys",
+   "Offboarding journeys",
+   "Employee transitions",
+   "Lifecycle templates"
+  ],
+  "subscreens": "Task checklists; document/equipment handoff; manager approvals; identity/permissions provisioning; guided AI assistant; completion evidence.",
+  "journey": "Offer accepted → approvals → employee setup → timed onboarding tasks."
+ },
+ {
+  "code": "M11",
+  "name": "Workforce Scheduling",
+  "area": "Scheduling",
+  "label": "Scheduling",
+  "screens": [
+   "Scheduling board",
+   "Team calendar",
+   "Capacity planner",
+   "Shift templates",
+   "Availability",
+   "Schedule approvals"
+  ],
+  "subscreens": "Shift details; coverage conflicts; drag/drop with keyboard alternative; employee preferences; publish/reassign; swap requests; optimization preview.",
+  "journey": "Demand → draft roster → conflicts → manager approval → publish."
+ },
+ {
+  "code": "M12",
+  "name": "Attendance & Timesheets",
+  "area": "Time",
+  "label": "Time",
+  "screens": [
+   "Clocking center",
+   "Timesheet grid",
+   "Timesheet detail",
+   "Approval queue",
+   "Exceptions",
+   "Time reports"
+  ],
+  "subscreens": "Clock in/out; project/job allocation; overtime/absence; geolocation where authorized; correction request; payroll export.",
+  "journey": "Time capture → corrections → approval → project costing and reporting."
+ },
+ {
+  "code": "M13",
+  "name": "Employee Mobile Portal",
+  "area": "Employee mobile",
+  "label": "Employee portal",
+  "screens": [
+   "My day",
+   "My schedule",
+   "Tasks",
+   "Time tracking",
+   "Expenses & receipts",
+   "Requests",
+   "Messages"
+  ],
+  "subscreens": "Offline queue/sync; mileage/receipt OCR; expense claim submit; payslip/doc access where supported; push notifications; mobile task handoff.",
+  "journey": "Mobile expense receipt → policy validation → approval → payable status."
+ },
+ {
+  "code": "M14",
+  "name": "CRM & Sales Pipeline",
+  "area": "Commercial",
+  "label": "CRM",
+  "screens": [
+   "CRM overview",
+   "Leads & prospects",
+   "Companies & contacts",
+   "Sales pipeline",
+   "Opportunities",
+   "Sales Engagement Studio",
+   "Inbox",
+   "Signals",
+   "Revenue agents",
+   "CRM analytics"
+  ],
+  "subscreens": "Lead/profile 360; duplicate merge; ICP filters; agent-researched fields; sequence enrollment; communication context; deal activity; campaign preview/approval; next-best-action.",
+  "journey": "Form → prospect → campaign → reply → qualified opportunity → quote."
+ },
+ {
+  "code": "M15",
+  "name": "Quotes & Estimates",
+  "area": "Commercial",
+  "label": "Quotes",
+  "screens": [
+   "Quotes overview",
+   "Quote builder",
+   "Quote templates",
+   "Pricing rules",
+   "Approval queue",
+   "Customer proposals"
+  ],
+  "subscreens": "Line editor; margin/discount; tax/currency; terms/attachments; quote versions; electronic acceptance integration; convert to order/invoice.",
+  "journey": "Qualified deal → AI-assisted quote → policy approval → customer acceptance."
+ },
+ {
+  "code": "M16",
+  "name": "Projects & Job Costing",
+  "area": "Delivery",
+  "label": "Projects",
+  "screens": [
+   "Project portfolio",
+   "Project workspace",
+   "Project plan/Gantt",
+   "Tasks/Kanban",
+   "Resource budgets",
+   "Job costing",
+   "Risks"
+  ],
+  "subscreens": "Milestones/dependencies; labor/material allocation; expense rebilling; progress; cost vs budget; change requests; AI variance summary.",
+  "journey": "Approved project → allocation → time/expenses → margin reporting."
+ },
+ {
+  "code": "M17",
+  "name": "Invoicing & Payments",
+  "area": "Finance",
+  "label": "Finance",
+  "screens": [
+   "Finance overview",
+   "Invoices",
+   "Invoice editor",
+   "Payment status",
+   "Receivables",
+   "Reimbursements",
+   "Finance reporting"
+  ],
+  "subscreens": "Tax validation; issue/send; credit notes; provider payment link; aging and reminders; reimbursement payable ledger without direct money movement; reconciliation review.",
+  "journey": "Quote/order → invoice → authorized payment status → auditable follow-up."
+ },
+ {
+  "code": "M18",
+  "name": "Purchasing & Suppliers",
+  "area": "Procurement",
+  "label": "Purchasing",
+  "screens": [
+   "Procurement overview",
+   "Supplier directory",
+   "Purchase requisitions",
+   "Purchase orders",
+   "Supplier invoices",
+   "Expense policies",
+   "Budget approvals"
+  ],
+  "subscreens": "Supplier profile; approval matrix; PO lines; invoice OCR and match; receipt/stock linkage; variance; document attachments.",
+  "journey": "Stock threshold → requisition → PO approval → receiving → invoice matching."
+ },
+ {
+  "code": "M19",
+  "name": "Field Service Management",
+  "area": "Service operations",
+  "label": "Field service",
+  "screens": [
+   "Service overview",
+   "Work orders",
+   "Job queue",
+   "Service cases",
+   "Customer locations",
+   "Job templates"
+  ],
+  "subscreens": "Work order details; scope/tasks; equipment; SLA flags; dispatch readiness; photos; customer updates; technician handoff.",
+  "journey": "Customer request → triage → work order → dispatch → closure."
+ },
+ {
+  "code": "M20",
+  "name": "Planning & Dispatch",
+  "area": "Dispatch",
+  "label": "Dispatch",
+  "screens": [
+   "Dispatch command center",
+   "Map & route board",
+   "Resource timeline",
+   "Unassigned jobs",
+   "Schedule optimization",
+   "Exceptions"
+  ],
+  "subscreens": "Drag/assign; technician capacity; travel time; route alternatives; conflict alerts; human override; publish jobs; ETA notifications.",
+  "journey": "Work orders → optimized proposed assignments → human approval → technician route."
+ },
+ {
+  "code": "M21",
+  "name": "Technician Field Execution",
+  "area": "Field mobile",
+  "label": "Technician",
+  "screens": [
+   "My jobs",
+   "Job detail",
+   "Guided checklist",
+   "Parts used",
+   "Evidence capture",
+   "Completion & signature",
+   "Offline sync"
+  ],
+  "subscreens": "GPS/navigation handoff; work logs; camera; signature; safety checks; stock issue; offline conflict resolution; proof of service.",
+  "journey": "Assigned job → offline execution → signed completion → billing."
+ },
+ {
+  "code": "M22",
+  "name": "CMMS & Asset Management",
+  "area": "Assets",
+  "label": "Assets",
+  "screens": [
+   "Asset portfolio",
+   "Asset register",
+   "Asset detail",
+   "Maintenance history",
+   "Asset hierarchy",
+   "Asset documents"
+  ],
+  "subscreens": "Meter/condition; warranties; locations; spare parts; inspection history; alerts; audit and QR scanning.",
+  "journey": "Register asset → maintenance activity → lifecycle evidence."
+ },
+ {
+  "code": "M23",
+  "name": "Preventive Maintenance",
+  "area": "Maintenance",
+  "label": "Maintenance",
+  "screens": [
+   "Maintenance plans",
+   "Maintenance calendar",
+   "Checklist templates",
+   "Work order generation",
+   "Compliance overview",
+   "Plan analytics"
+  ],
+  "subscreens": "Cadence/rule setup; meter-based triggers; forecast; parts prep; overdue alert; release/approval; service history.",
+  "journey": "Due maintenance → work order → dispatch → proof and history."
+ },
+ {
+  "code": "M24",
+  "name": "Inventory & Stock Management",
+  "area": "Inventory",
+  "label": "Inventory",
+  "screens": [
+   "Inventory dashboard",
+   "SKU catalogue",
+   "Stock by location",
+   "Transactions",
+   "Transfers",
+   "Replenishment",
+   "Dealer orders",
+   "Stock intelligence"
+  ],
+  "subscreens": "SKU detail; unit variants; batches/expiry/serials; reservations; stock count; FEFO/recall controls; warehouse transfers; low-stock mobile report.",
+  "journey": "Dealer shortage → replenishment → approved delivery and proof."
+ },
+ {
+  "code": "M25",
+  "name": "Service Contracts & SLAs",
+  "area": "Contracts",
+  "label": "Contracts",
+  "screens": [
+   "Contracts overview",
+   "Contract register",
+   "Contract builder",
+   "SLA policies",
+   "Entitlement checks",
+   "Renewal pipeline"
+  ],
+  "subscreens": "Customer contract; service scope; covered assets; response timers; breach warnings; escalation; renewals and usage.",
+  "journey": "Request → contract entitlement → SLA timer → tracked service."
+ },
+ {
+  "code": "M26",
+  "name": "Customer Portal",
+  "area": "Customer experience",
+  "label": "Portal",
+  "screens": [
+   "Customer home",
+   "Requests/tickets",
+   "Orders",
+   "Quotes & invoices",
+   "Documents",
+   "Appointments",
+   "Messages"
+  ],
+  "subscreens": "Request form; case detail; order tracking; invoice view; authenticated file access; approval/acceptance; mobile self-service.",
+  "journey": "Customer submits request → service/order workflow → status updates."
+ },
+ {
+  "code": "M27",
+  "name": "Communications & Automation",
+  "area": "Automation",
+  "label": "Automation",
+  "screens": [
+   "Automation studio",
+   "Dynamic form builder",
+   "Email template builder",
+   "Campaign sequences",
+   "Unified inbox engine",
+   "Approval flows",
+   "Workflow activity"
+  ],
+  "subscreens": "Visual triggers/actions/conditions; dynamic form steps; channel preview; recipients/consent checks; simulation; versioning/publish/rollback; sequence suppression and pause.",
+  "journey": "Form → lead → approved multichannel follow-up → human action."
+ },
+ {
+  "code": "M28",
+  "name": "API & Integrations",
+  "area": "Integrations",
+  "label": "Integrations",
+  "screens": [
+   "Integration marketplace",
+   "Connections",
+   "API credentials",
+   "Webhooks",
+   "Data mappings",
+   "MCP tool gateway",
+   "Sync monitoring"
+  ],
+  "subscreens": "OAuth setup; scopes; connector health; field mappings; test event; replay; provider usage/limits; tool allowlists; external agent action approvals.",
+  "journey": "Connect provider → scoped sync → error recovery → audit."
+ },
+ {
+  "code": "M29",
+  "name": "Reporting & Analytics",
+  "area": "Intelligence",
+  "label": "Analytics",
+  "screens": [
+   "Analytics home",
+   "KPI dashboards",
+   "Report builder",
+   "Saved reports",
+   "Scheduled delivery",
+   "Agent performance",
+   "Revenue & spend analytics"
+  ],
+  "subscreens": "Metric definitions; drilldowns; filters; export rights; attribution methods; variance/forecast; agent costs and outcomes.",
+  "journey": "Any business workflow → traceable metric → drilldown to records."
+ },
+ {
+  "code": "M30",
+  "name": "AI Assistance",
+  "area": "Agent operations",
+  "label": "AI Agents",
+  "screens": [
+   "AI Agent Workspace",
+   "Agent registry",
+   "Agent profile",
+   "Task delegation",
+   "Execution monitor",
+   "Approval queue",
+   "Tool permissions",
+   "Agent evaluations"
+  ],
+  "subscreens": "Goal planner; proposed plan diff; tool/credential scopes; evidence/reason; run log; pause/cancel/human takeover; model routing and budgets.",
+  "journey": "User delegates goal → agent plan → approval → audited execution → result."
+ },
+ {
+  "code": "M31",
+  "name": "Planning & Optimization Engine",
+  "area": "Optimization",
+  "label": "Optimization",
+  "screens": [
+   "Optimization overview",
+   "Scenario builder",
+   "Constraints editor",
+   "Solver jobs",
+   "Results comparison",
+   "Explainability",
+   "Adoption tracking"
+  ],
+  "subscreens": "Vehicle routes; crew shifts; job assignment; inventory replenishment; cost vs service objectives; override; publish optimized proposal.",
+  "journey": "Business data → scenario → solved options → approved execution."
+ },
+ {
+  "code": "M32",
+  "name": "Public Marketing Website",
+  "area": "Website studio",
+  "label": "Public",
+  "screens": [
+   "Website pages",
+   "Visual page builder",
+   "Themes & components",
+   "Forms/lead capture",
+   "Localization & SEO",
+   "Publishing",
+   "Website analytics"
+  ],
+  "subscreens": "Home/pricing/product pages; blocks; responsive preview; domain settings; draft/publish; redirects; social proof; lead mapping to CRM.",
+  "journey": "Public form → CRM lead; site updated via governed dashboard publish."
+ },
+ {
+  "code": "M33",
+  "name": "VPS Deployment & Operations",
+  "area": "Operations control",
+  "label": "Ops",
+  "screens": [
+   "Environment status",
+   "Release dashboard",
+   "Job/worker health",
+   "Logs",
+   "Backup/recovery status",
+   "Incident register",
+   "Secrets reference"
+  ],
+  "subscreens": "Nginx/OVH dedicated server status by authorized integration; deployment history; rollback controls; alert review; restore verification evidence.",
+  "journey": "Deploy verified release without affecting other hosted sites."
+ },
+ {
+  "code": "M34",
+  "name": "QA, Security & Performance",
+  "area": "Quality",
+  "label": "Quality",
+  "screens": [
+   "Quality dashboard",
+   "Test runs",
+   "Security findings",
+   "Performance metrics",
+   "Accessibility reviews",
+   "Release gates",
+   "Evidence library"
+  ],
+  "subscreens": "Test detail; tenant isolation checks; vulnerability triage; browser/mobile matrix; load test evidence; defect assignment.",
+  "journey": "Change → CI/security/accessibility evidence → approve release."
+ },
+ {
+  "code": "M35",
+  "name": "Production Launch & Onboarding",
+  "area": "Launch",
+  "label": "Launch",
+  "screens": [
+   "Launch readiness",
+   "Tenant onboarding",
+   "Data import",
+   "Setup checklist",
+   "Training hub",
+   "Adoption analytics",
+   "Support escalation"
+  ],
+  "subscreens": "Invite users; company setup; role/plan configuration; import mapping; training tours; pilot milestones; go-live approvals.",
+  "journey": "New company → verified configuration → pilot → measured adoption."
+ },
+ {
+  "code": "M36",
+  "name": "PnM Talent Membership",
+  "area": "Talent",
+  "label": "Membership",
+  "screens": [
+   "Talent landing",
+   "Join/membership checkout",
+   "Membership account",
+   "Entitlements",
+   "Member billing",
+   "Member support"
+  ],
+  "subscreens": "Separate €250 one-time proposed membership; identity reuse; receipt; member verification; cancellation/refund policy view; not bundled automatically.",
+  "journey": "Individual joins without SaaS tenant subscription."
+ },
+ {
+  "code": "M37",
+  "name": "Professional Profiles & Directory",
+  "area": "Talent",
+  "label": "Profiles",
+  "screens": [
+   "Talent directory",
+   "Professional profile",
+   "Profile editor",
+   "Search & discovery",
+   "Connections",
+   "Opportunity visibility"
+  ],
+  "subscreens": "Skills/credentials; privacy visibility; verification; availability; saved profiles; request connection; organization profile.",
+  "journey": "Member profile → permissioned discovery → connection/opportunity."
+ },
+ {
+  "code": "M38",
+  "name": "Communities & Messaging",
+  "area": "Talent",
+  "label": "Groups",
+  "screens": [
+   "Groups directory",
+   "Group space",
+   "Feed/discussions",
+   "Direct messages",
+   "Notifications",
+   "Moderation"
+  ],
+  "subscreens": "Post composer; replies; files; group roles; report/appeal; mute and preferences; access by membership rights.",
+  "journey": "Group conversation → mentorship/collaboration while respecting privacy."
+ },
+ {
+  "code": "M39",
+  "name": "Events, Learning & Mentoring",
+  "area": "Talent",
+  "label": "Learning",
+  "screens": [
+   "Events calendar",
+   "Event detail",
+   "Registration",
+   "Learning hub",
+   "Courses/resources",
+   "Mentorship matching",
+   "Session management"
+  ],
+  "subscreens": "Event ticket/RSVP; attendee messages; learning progress; mentor availability; session booking; follow-ups.",
+  "journey": "Member discovers session → registers → attends → follow-up."
+ },
+ {
+  "code": "M40",
+  "name": "Member Benefits & Administration",
+  "area": "Talent admin",
+  "label": "Benefits",
+  "screens": [
+   "Benefits marketplace",
+   "Benefit detail",
+   "Claims/redemption",
+   "Member administration",
+   "Membership analytics",
+   "Partner management"
+  ],
+  "subscreens": "Offer eligibility; redeem/verify; member flags; support cases; partner contracts; benefit usage; entitlement enforcement.",
+  "journey": "Member applies benefit → eligible redemption → auditable record."
+ }
+]

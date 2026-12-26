@@ -1,0 +1,3 @@
+{% load i18n pnm %}
+{% for event in events %}<li>{% if event.actor_kind == "agent" %}{% icon "agent" %}{% else %}{% icon "activity" %}{% endif %}<span class="flex-1 min-w-0"><strong class="font-medium">{{ event|event_label }}</strong><br><span class="hint">{% if event.actor_kind == "agent" %}{{ event|agent_name }}{% if event.user %} {% translate "for" %} {{ event.user }}{% endif %}{% elif event.user %}{{ event.user }}{% else %}{% translate "System" %}{% endif %} · <time datetime="{{ event.created_at|date:'c' }}">{{ event.created_at|date:"SHORT_DATETIME_FORMAT" }}</time></span></span></li>
+{% empty %}<li class="hint">{% translate "Nothing recorded yet." %}</li>{% endfor %}

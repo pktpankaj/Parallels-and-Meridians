@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Sign in" %}{% endblock %}
+{% block body %}
+<div class="min-h-dvh grid xl:grid-cols-[1fr_1fr]">
+  <header class="graticule p-8 md:p-12 flex flex-col justify-between gap-10">
+    <p class="font-semibold leading-tight">Parallels &amp; Meridians<br><span class="font-normal text-[#c6cfe0]">Connected Work</span></p>
+    <p class="text-2xl md:text-4xl font-semibold tracking-tight text-balance max-w-xl">{% translate "Your People. Your Work. One Platform." %}</p>
+  </header>
+  <main class="grid place-items-center p-6">
+    <div class="w-full max-w-sm grid gap-6">
+      <h1>{% translate "Sign in" %}</h1>
+      <form method="post" class="grid gap-4">{% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {% if form.non_field_errors %}<div class="notice notice-bad" role="alert" id="form-error">{{ form.non_field_errors.0 }}</div>{% endif %}
+        <div class="field"><label for="id_username">{% translate "Email" %}</label><input class="input" type="email" name="username" id="id_username" autocomplete="username" required autofocus value="{{ form.username.value|default:'' }}"{% if form.non_field_errors %} aria-invalid="true" aria-describedby="form-error"{% endif %}></div>
+        <div class="field"><label for="id_password">{% translate "Password" %}</label><input class="input" type="password" name="password" id="id_password" autocomplete="current-password" required></div>
+        <button class="btn btn-primary">{% translate "Sign in" %}</button>
+      </form>
+      {% include "shell/_language.html" %}
+    </div>
+  </main>
+</div>
+{% endblock %}

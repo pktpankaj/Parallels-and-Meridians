@@ -1,0 +1,19 @@
+{
+  "name": "parallels-meridians",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-assets.mjs",
+    "watch:css": "tailwindcss -i frontend/app.css -o static/dist/app.css --watch",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "htmx.org": "^2.0.11"
+  }
+}

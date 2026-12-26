@@ -1,0 +1,6 @@
+{% extends "app.html" %}{% load i18n %}
+{% block title %}{% translate "Activity" %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% translate "Activity" %}</h1><form method="get" class="field"><label for="actor">{% translate "Done by" %}</label><select class="input" id="actor" name="actor" data-autosubmit><option value="">{% translate "Anyone" %}</option>{% for value, label in actors %}<option value="{{ value }}"{% if value == actor %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></form></div>
+<section class="panel"><ul class="rows">{% include "shell/_events.html" with events=page %}</ul>{% if actor %}{% with query_string="actor="|add:actor %}{% include "shell/_pager.html" %}{% endwith %}{% else %}{% include "shell/_pager.html" %}{% endif %}</section>
+{% endblock %}

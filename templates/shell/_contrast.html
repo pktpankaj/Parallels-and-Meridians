@@ -1,0 +1,13 @@
+{% load i18n pnm %}
+{% if accent_error %}<p class="error-text" id="accent-error">{{ accent_error }}</p>{% else %}
+<div class="grid gap-4">
+  {% if audit.passed %}<div class="notice">{% icon "check" %}{% translate "This colour works. Every contrast check passes." %}</div>
+  {% else %}<div class="notice notice-bad">{% icon "alert" %}<span>{% translate "This colour is too weak on some backgrounds, so it cannot go live." %}{% if suggested %} {% blocktranslate %}The nearest colour that passes is {{ suggested }}.{% endblocktranslate %}{% endif %}</span></div>
+  {% if suggested %}<a class="btn justify-self-start" href="?accent={{ suggested|urlencode }}&amp;density={{ density }}">{% swatch suggested 18 %}{% blocktranslate %}Use {{ suggested }}{% endblocktranslate %}</a>{% endif %}{% endif %}
+  <div class="grid md:grid-cols-2 gap-3">
+    <div class="rounded-lg border border-line p-4 grid gap-3 justify-items-start bg-[#F8F9FC] text-[#17243A]" data-tokens='{"--s":"{{ tokens.strong_light }}","--soft":"{{ tokens.soft_light }}"}'><span>{% translate "Light sample" %}</span><span class="rounded-md px-3 py-1.5 font-semibold text-white bg-[var(--s)]">{% translate "Primary action" %}</span><span class="rounded px-2 py-0.5 text-[var(--s)] bg-[var(--soft)]">{% translate "Selected" %}</span></div>
+    <div class="rounded-lg border border-line p-4 grid gap-3 justify-items-start bg-[#17243A] text-[#EDF0F7]" data-tokens='{"--s":"{{ tokens.strong_dark }}","--soft":"{{ tokens.soft_dark }}"}'><span>{% translate "Dark sample" %}</span><span class="rounded-md px-3 py-1.5 font-semibold text-[#0F1829] bg-[var(--s)]">{% translate "Primary action" %}</span><span class="rounded px-2 py-0.5 text-[var(--s)] bg-[var(--soft)]">{% translate "Selected" %}</span></div>
+  </div>
+  {% include "shell/_contrast_table.html" with checks=audit.checks %}
+</div>
+{% endif %}

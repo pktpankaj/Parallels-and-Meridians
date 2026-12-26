@@ -1,0 +1,8 @@
+{% load i18n %}
+<p>{{ feature.benefit }}</p>
+{% if membership %}
+<p>{% translate "PnM Talent is a separate individual membership. No workspace plan includes it, and it is not open yet." %}</p>
+{% else %}
+<dl class="facts"><dt>{% translate "Your plan" %}</dt><dd>{{ access.plan_label }}</dd><dt>{% translate "Available from" %}</dt><dd>{{ plan }}</dd></dl>
+<p class="hint">{% translate "Online upgrades are not open yet. The owner of your organization can ask the platform team to change the plan." %}</p>
+{% endif %}

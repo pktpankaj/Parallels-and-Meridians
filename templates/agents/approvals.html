@@ -1,0 +1,6 @@
+{% extends "app.html" %}{% load i18n pnm %}
+{% block title %}{% translate "Approvals" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Approvals" %}</h1>
+<section class="panel" aria-label="{% translate 'Waiting for approval' %}">{% if rows %}<ul class="rows">{% for row in rows %}<li class="flex-wrap"><span class="flex-1 min-w-56"><strong class="font-semibold">{{ row.step.action.label|default:row.step.action_key }}</strong><br><span class="hint">{{ row.run.goal.label|default:row.run.goal_key }} · {{ row.run.agent.name }} {% translate "for" %} {{ row.run.delegated_by }}</span></span><a class="btn" href="{% url 'run' row.run.public_id %}" aria-label="{% translate 'Review' %}: {{ row.step.action.label }}">{% translate "Review" %}</a></li>{% endfor %}</ul>{% include "shell/_pager.html" %}{% else %}<p class="empty">{% translate "Nothing needs your decision." %}</p>{% endif %}</section>
+{% endblock %}

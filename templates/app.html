@@ -1,0 +1,92 @@
+{% extends "base.html" %}{% load i18n pnm %}
+{% block body %}
+<a class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:m-3 btn" href="#main">{% translate "Skip to content" %}</a>
+<div id="loading" class="loading-line" aria-hidden="true"></div>
+<div class="shell" data-nav="{% if nav_collapsed %}collapsed{% else %}full{% endif %}" hx-indicator="#loading">
+  <div class="contents">
+    <aside class="rail" aria-label="{% translate 'Workspace' %}">
+      <div class="flex items-center justify-between gap-2 px-4 pt-4 pb-3">
+        <a class="text-white hover:no-underline leading-tight" href="{% url 'home' %}"><span class="font-semibold">Parallels &amp; Meridians</span><br><span class="text-[0.8125rem] text-[#b4c0d6]">Connected Work</span></a>
+        <button type="button" class="nav-link w-auto!" data-do="nav-toggle" aria-label="{% translate 'Collapse navigation' %}">{% icon "collapse" %}</button>
+      </div>
+      {% include "shell/_nav.html" %}
+    </aside>
+    <aside class="rail-mini" aria-label="{% translate 'Workspace shortcuts' %}">
+      <button type="button" class="nav-link w-auto! hidden xl:flex" data-do="nav-toggle" aria-label="{% translate 'Expand navigation' %}">{% icon "collapse" %}</button>
+      <button type="button" class="nav-link w-auto! xl:hidden" data-do="nav-sheet" aria-label="{% translate 'Open navigation' %}">{% icon "menu" %}</button>
+      <a class="nav-link w-auto!" href="{% url 'home' %}" title="{% translate 'Home' %}" aria-label="{% translate 'Home' %}">{% icon "home" %}</a>
+      {% for section in nav_groups %}
+      <button type="button" class="nav-link w-auto!" data-do="nav-sheet" data-group="{{ section.group.key }}" title="{{ section.group.label }}" aria-label="{{ section.group.label }}">{% icon section.group.icon %}</button>
+      {% endfor %}
+    </aside>
+  </div>
+  <div class="min-w-0">
+    <header class="topbar">
+      <a class="md:hidden text-ink font-semibold hover:no-underline" href="{% url 'home' %}">P&amp;M</a>
+      <button type="button" class="btn search-trigger" data-do="palette">{% icon "search" %}<span class="truncate">{% translate "Search or run a command" %}</span><kbd class="ml-auto hidden md:inline text-xs font-mono">⌘K</kbd></button>
+      <div class="ml-auto flex items-center gap-2">
+        {% if agents_state == "included" %}
+        <button type="button" class="btn btn-primary hidden md:inline-flex" hx-get="{% url 'delegate' %}" hx-target="#drawer-content">{% icon "agent" %}{% translate "Delegate" %}</button>
+        {% endif %}
+        <details class="menu">
+          <summary class="btn btn-quiet"><span class="sr-only">{% translate "Account and organization" %}</span><span class="node" aria-hidden="true">{{ request.user.initials }}</span><span class="hidden xl:inline truncate max-w-44">{{ access.organization.name }}</span></summary>
+          <div class="menu-body">
+            <div><strong>{{ request.user }}</strong><br><span class="hint">{{ access.role_label }} · {{ access.plan_label }}</span></div>
+            {% if request.memberships|length > 1 %}
+            <form method="post" action="{% url 'switch-organization' %}" class="field">{% csrf_token %}
+              <label for="org">{% translate "Organization" %}</label>
+              <div class="flex gap-2"><select class="input" id="org" name="organization">{% for m in request.memberships %}<option value="{{ m.organization.public_id }}"{% if m.organization_id == access.organization.pk %} selected{% endif %}>{{ m.organization.name }}</option>{% endfor %}</select><button class="btn">{% translate "Switch" %}</button></div>
+            </form>
+            {% endif %}
+            {% if can_preview %}
+            <form method="post" action="{% url 'set-preview' %}" class="field">{% csrf_token %}
+              <label for="preview-role">{% translate "Preview with less access" %}</label>
+              <select class="input" id="preview-role" name="role"><option value="">{% translate "My role" %}</option>{% for value, label in roles %}<option value="{{ value }}"{% if access.preview.role == value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+              <select class="input" name="plan" aria-label="{% translate 'Plan to preview' %}"><option value="">{% translate "Our plan" %}</option>{% for value, label in plans %}<option value="{{ value }}"{% if access.preview.plan == value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+              <button class="btn">{% translate "Preview" %}</button>
+            </form>
+            {% endif %}
+            {% include "shell/_language.html" %}
+            <fieldset class="field"><legend class="label mb-1">{% translate "Appearance" %}</legend>
+              <div class="flex flex-wrap gap-4">
+                <label><input type="radio" name="pnm-scheme" value="system"{% if scheme == "system" %} checked{% endif %}> {% translate "System" %}</label>
+                <label><input type="radio" name="pnm-scheme" value="light"{% if scheme == "light" %} checked{% endif %}> {% translate "Light" %}</label>
+                <label><input type="radio" name="pnm-scheme" value="dark"{% if scheme == "dark" %} checked{% endif %}> {% translate "Dark" %}</label>
+              </div>
+            </fieldset>
+            <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn w-full">{% translate "Sign out" %}</button></form>
+          </div>
+        </details>
+      </div>
+    </header>
+    <div id="offline-banner" class="notice notice-warn rounded-none!" role="status" hidden>{% icon "alert" %}{% translate "You are offline. What you see may be out of date, and changes cannot be saved." %}</div>
+    {% if access.preview %}
+    <form method="post" action="{% url 'set-preview' %}" class="notice rounded-none! items-center flex-wrap">{% csrf_token %}{% icon "alert" %}<span class="flex-1">{% blocktranslate with role=access.role_label plan=access.plan_label %}Previewing as {{ role }} on {{ plan }}. Your real access is unchanged.{% endblocktranslate %}</span><button class="btn" name="exit" value="1">{% translate "Exit preview" %}</button></form>
+    {% endif %}
+    <main id="main" class="page" tabindex="-1">{% block content %}{% endblock %}</main>
+  </div>
+</div>
+<nav class="bottom-nav" aria-label="{% translate 'Quick actions' %}">
+  <a href="{% url 'home' %}"{% if request.resolver_match.url_name == "home" %} aria-current="page"{% endif %}>{% icon "home" 20 %}{% translate "Home" %}</a>
+  {% if agents_state == "included" %}
+  {% if can|has:Perm.AGENTS_APPROVE %}<a href="{% url 'approvals' %}"{% if request.resolver_match.url_name == "approvals" %} aria-current="page"{% endif %}>{% icon "approve" 20 %}<span>{% translate "Approvals" %}{% if pending_approvals %} ({{ pending_approvals }}){% endif %}</span></a>{% endif %}
+  <button type="button" hx-get="{% url 'delegate' %}" hx-target="#drawer-content">{% icon "agent" 20 %}{% translate "Delegate" %}</button>
+  {% endif %}
+  <button type="button" data-do="nav-sheet">{% icon "menu" 20 %}{% translate "Menu" %}</button>
+</nav>
+<dialog id="nav-sheet" class="nav-sheet on-navy" aria-label="{% translate 'Navigation' %}">
+  <div class="flex items-center justify-between px-4 py-3"><span class="font-semibold text-white">Parallels &amp; Meridians</span><button type="button" class="nav-link w-auto!" data-do="close" aria-label="{% translate 'Close' %}">{% icon "close" %}</button></div>
+  {% include "shell/_nav.html" %}
+</dialog>
+<dialog id="drawer" class="drawer" aria-label="{% translate 'Details' %}" aria-labelledby="drawer-title"><div class="dialog-alert" role="alert"></div><div id="drawer-content"></div></dialog>
+<dialog id="palette" class="palette" aria-label="{% translate 'Search or run a command' %}">
+  <div class="dialog-alert" role="alert"></div>
+  <div data-arrows>
+    <div class="flex items-center gap-2 p-3 border-b border-line sticky top-0 bg-surface">
+      <input class="input" type="search" name="q" autocomplete="off" aria-label="{% translate 'Search or run a command' %}" placeholder="{% translate 'Find a screen or an outcome' %}" hx-get="{% url 'command' %}" hx-trigger="palette-open, input changed delay:150ms" hx-target="#palette-results" hx-sync="this:replace">
+      <button type="button" class="btn btn-quiet btn-icon" data-do="close" aria-label="{% translate 'Close' %}">{% icon "close" %}</button>
+    </div>
+    <div id="palette-results"></div>
+  </div>
+</dialog>
+{% endblock %}

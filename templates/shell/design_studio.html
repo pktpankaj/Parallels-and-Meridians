@@ -1,0 +1,28 @@
+{% extends "app.html" %}{% load i18n pnm %}
+{% block title %}{% translate "Design system studio" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "Design system studio" %}</h1><p class="hint">{% translate "Set your organization's colour and density. Nothing changes for anyone until you publish." %}</p></div>
+{% if agents_state == "included" %}<button type="button" class="btn" hx-get="{% url 'delegate' %}?goal=design.refresh_brand" hx-include="#accent, #density" hx-target="#drawer-content">{% icon "agent" %}{% translate "Delegate this" %}</button>{% endif %}</div>
+{% if not theme_enabled %}<div class="notice notice-warn">{% icon "alert" %}{% translate "The organization theme is switched off, so everyone sees the standard brand theme." %}</div>{% endif %}
+<div class="split">
+  <section class="panel" aria-labelledby="h-edit">
+    <div class="panel-head"><h2 id="h-edit">{% translate "New draft" %}</h2></div>
+    <div class="panel-body grid gap-5">
+      <form method="post" action="{% url 'theme-action' 'draft' %}" class="flex flex-wrap items-end gap-3">{% csrf_token %}{% acting_for %}
+        <div class="field"><label for="accent">{% translate "Brand colour" %}</label><div class="flex gap-2" data-color-pair><input type="color" class="input input-color" value="{{ picker|default:'#7775d8' }}" aria-label="{% translate 'Colour picker' %}"><input class="input w-32!" id="accent" name="accent" value="{{ accent }}" aria-describedby="accent-error"{% if accent_error %} aria-invalid="true"{% endif %} pattern="#[0-9A-Fa-f]{6}" maxlength="7" required hx-get="{% url 'design-studio' %}" hx-trigger="change" hx-target="#contrast" hx-sync="this:replace"></div></div>
+        <div class="field"><label for="density">{% translate "Density" %}</label><select class="input" id="density" name="density">{% for value, label in densities %}<option value="{{ value }}"{% if value == density %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+        {% if can|has:Perm.THEME_DRAFT %}<button class="btn btn-primary">{% translate "Save draft" %}</button>{% endif %}
+      </form>
+      <div id="contrast" aria-live="polite">{% include "shell/_contrast.html" %}</div>
+    </div>
+  </section>
+  <section class="panel" aria-labelledby="h-versions">
+    <div class="panel-head"><h2 id="h-versions">{% translate "Versions" %}</h2></div>
+    <ul class="rows">{% for version in versions %}<li class="flex-wrap">{% swatch version.accent 24 %}<span class="flex-1 min-w-32"><strong class="font-semibold">v{{ version.number }}</strong> <span class="tabular-nums">{{ version.accent }}</span><br><span class="hint">{% if version.agent_key %}{{ version|agent_name }} {% translate "for" %} {% endif %}{{ version.created_by|default:"—" }} · {{ version.get_density_display }}</span></span>
+      {% if version.pk == live_id %}{% translate "Live" as word %}{% status "ok" word %}
+      {% elif can|has:Perm.THEME_PUBLISH %}<form method="post" action="{% if version.published_at %}{% url 'theme-action' 'restore' %}{% else %}{% url 'theme-action' 'publish' %}{% endif %}">{% csrf_token %}{% acting_for %}<input type="hidden" name="version" value="{{ version.public_id }}"><button class="btn" aria-label="{% if version.published_at %}{% translate 'Restore' %}{% else %}{% translate 'Publish' %}{% endif %} v{{ version.number }}">{% if version.published_at %}{% translate "Restore" %}{% else %}{% translate "Publish" %}{% endif %}</button></form>
+      {% elif not version.published_at %}{% translate "Draft" as word %}{% status "draft" word %}{% endif %}</li>
+    {% empty %}<li class="hint">{% translate "No versions yet. The standard brand theme is in use." %}</li>{% endfor %}</ul>
+  </section>
+</div>
+{% endblock %}

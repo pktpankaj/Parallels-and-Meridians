@@ -1,0 +1,22 @@
+{% load static i18n %}{% get_current_language as LANGUAGE_CODE %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}" data-scheme="{{ scheme|default:'system' }}"{% if theme %} data-density="{{ theme.density }}"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}{% endblock %} · Parallels &amp; Meridians</title>
+  <meta name="theme-color" content="#17243A">
+  <meta name="htmx-config" content='{"includeIndicatorStyles":false,"allowEval":false,"historyCacheSize":0,"refreshOnHistoryMiss":true}'>
+  <link rel="icon" href="data:,">
+  <link rel="manifest" href="{% url 'manifest' %}">
+  <link rel="stylesheet" href="{% static 'dist/app.css' %}">
+  <link rel="stylesheet" href="{% url 'theme-css' %}?v={{ theme_key|default:'brand' }}">
+  <script src="{% static 'dist/htmx.min.js' %}" defer></script>
+  <script src="{% static 'dist/app.js' %}" defer></script>
+</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"{% if access %}, "X-Organization": "{{ access.organization.public_id }}"{% endif %}}' data-offline="{% translate 'You appear to be offline. Nothing was sent.' %}" data-failed="{% translate 'That did not work. Try again.' %}">
+{% block body %}{% endblock %}
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+<template id="toast-template"><div class="toast" data-dismissable><span class="flex-1 py-1" data-text></span><button type="button" class="btn btn-quiet btn-icon" data-do="dismiss" aria-label="{% translate 'Dismiss' %}">{% load pnm %}{% icon "close" 16 %}</button></div></template>
+{% if messages %}<ul id="messages" hidden>{% for message in messages %}<li data-kind="{{ message.level_tag }}">{{ message }}</li>{% endfor %}</ul>{% endif %}
+</body>
+</html>

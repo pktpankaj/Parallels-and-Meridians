@@ -1,0 +1,11 @@
+{% extends "app.html" %}
+{% block title %}Breakpoint preview{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Breakpoint preview</h1><form method="get" class="field"><label for="screen">Screen</label><select class="input" id="screen" name="screen" data-autosubmit>{% for route, label in targets.items %}<option value="{{ route }}"{% if route == chosen %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></form></div>
+{% url chosen as target %}
+<div class="grid grid-cols-[minmax(0,1fr)] gap-6">
+  <section><h2 class="mb-2">Phone, 390 px</h2><div class="overflow-x-auto" tabindex="0" role="group" aria-label="Phone preview"><iframe class="frame" src="{{ target }}" width="390" height="760" title="Phone preview" loading="lazy"></iframe></div></section>
+  <section><h2 class="mb-2">Tablet, 820 px</h2><div class="overflow-x-auto" tabindex="0" role="group" aria-label="Tablet preview"><iframe class="frame" src="{{ target }}" width="820" height="760" title="Tablet preview" loading="lazy"></iframe></div></section>
+  <section><h2 class="mb-2">Desktop, 1360 px</h2><div class="overflow-x-auto" tabindex="0" role="group" aria-label="Desktop preview"><iframe class="frame" src="{{ target }}" width="1360" height="760" title="Desktop preview" loading="lazy"></iframe></div></section>
+</div>
+{% endblock %}

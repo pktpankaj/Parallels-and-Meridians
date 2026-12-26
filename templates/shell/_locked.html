@@ -1,0 +1,3 @@
+{% load i18n pnm %}
+<div class="drawer-head"><h2 id="drawer-title" tabindex="-1" class="flex items-center gap-2">{% icon "lock" %}{{ feature.label }}</h2><button type="button" class="btn btn-quiet btn-icon" data-do="close" aria-label="{% translate 'Close' %}">{% icon "close" %}</button></div>
+<div class="drawer-body">{% include "shell/_locked_body.html" %}</div>

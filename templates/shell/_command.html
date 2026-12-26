@@ -1,0 +1,6 @@
+{% load i18n pnm %}
+{% if goals %}<p class="hint px-4 pt-3 pb-1">{% translate "Outcomes to delegate" %}</p>
+{% for goal in goals %}<button type="button" class="option" data-stop hx-get="{% url 'delegate' %}?goal={{ goal.key }}" hx-target="#drawer-content">{% icon "agent" %}{{ goal.label }}</button>{% endfor %}{% endif %}
+{% if places %}<p class="hint px-4 pt-3 pb-1">{% translate "Go to" %}</p>
+{% for place in places %}{% if place.locked %}<button type="button" class="option" data-stop hx-get="{% url 'feature-info' place.locked %}" hx-target="#drawer-content">{{ place.label }}<span class="hint ml-auto inline-flex items-center gap-1">{{ place.hint }} {% icon "lock" 14 %}{% translate "Locked" %}</span></button>{% else %}<a class="option" data-stop href="{{ place.url }}">{{ place.label }}<span class="hint ml-auto">{{ place.hint }}</span></a>{% endif %}{% endfor %}{% endif %}
+{% if not goals and not places %}<p class="empty">{% translate "Nothing matches. Try a module name, such as inventory." %}</p>{% endif %}

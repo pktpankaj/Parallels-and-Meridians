@@ -1,0 +1,30 @@
+{% load i18n pnm %}
+<div id="run" class="split"{% if run.status == "queued" or run.status == "running" %} hx-get="{% url 'run' run.public_id %}" hx-trigger="every 2s" hx-swap="outerHTML"{% endif %}>
+  <section class="panel" aria-labelledby="h-steps">
+    <div class="panel-head"><h2 id="h-steps">{% translate "Steps" %}</h2><span role="status">{% status run.status run.get_status_display %}</span></div>
+    <div class="panel-body">
+      {% if run.waiting_for_queue %}<div class="notice notice-warn mb-5">{% icon "clock" %}<span>{% translate "This work is saved, but the task queue is not available. It will start by itself." %}</span></div>{% endif %}
+      {% if run_error %}<div class="notice {% if run.status == 'failed' %}notice-bad{% else %}notice-warn{% endif %} mb-5">{% icon "alert" %}<span>{{ run_error }}{% if run.status == "partial" %} {% translate "Earlier steps stay in place." %}{% endif %}</span></div>{% endif %}
+      <ol class="timeline">{% for item in steps %}{% with step=item.step seen=item.seen action=item.step.action %}<li>
+        <span class="node {% if step.status == 'succeeded' %}node-ok{% elif step.status == 'awaiting_approval' %}node-warn{% elif step.status == 'failed' or step.status == 'rejected' %}node-bad{% endif %}">{% if step.status == "succeeded" %}{% icon "check" 14 %}{% else %}{{ step.position|add:1 }}{% endif %}</span>
+        <div class="grid gap-2 min-w-0">
+          <div class="flex flex-wrap items-center gap-2"><strong class="font-semibold">{{ action.label|default:step.action_key }}</strong>{% if step.status != "succeeded" %}{% status step.status step.get_status_display %}{% endif %}</div>
+          {% if seen.withheld and step.finished_at %}<p class="hint">{% translate "Your role does not include the details of this step." %}</p>{% endif %}
+          {% if seen.result.summary %}<p>{{ seen.result.summary }}</p>{% endif %}
+          {% if seen.error %}<p class="error-text">{{ seen.error }}</p>{% endif %}
+          {% if seen.result.checks %}<details><summary class="hint">{% translate "Show evidence" %}</summary><div class="mt-2">{% if step.action_key == "design.contrast.audit" %}{% include "shell/_contrast_table.html" with checks=seen.result.checks %}{% else %}{% include "shell/_checks.html" with checks=seen.result.checks %}{% endif %}</div></details>{% endif %}
+          {% if seen.result.link %}<p><a href="{% url seen.result.link.route %}">{% translate "Open the result" %}</a></p>{% endif %}
+          {% if seen.preview and step.status == "awaiting_approval" %}<div class="approval">
+            <table class="diff"><thead><tr><th scope="col">{% translate "What changes" %}</th><th scope="col">{% translate "Now" %}</th><th scope="col">{% translate "After" %}</th></tr></thead><tbody>{% for change in seen.preview %}<tr><td>{{ change.field }}</td><td>{% if change.before|slice:":1" == "#" %}{% swatch change.before 16 %} {% endif %}{{ change.before }}</td><td>{% if change.after|slice:":1" == "#" %}{% swatch change.after 16 %} {% endif %}{{ change.after }}</td></tr>{% endfor %}</tbody></table>
+            {% if item.can_decide %}<form method="post" class="grid gap-3">{% csrf_token %}{% acting_for %}<input type="hidden" name="step" value="{{ step.position }}"><input type="hidden" name="preview_id" value="{{ step.preview_id }}"><div class="field"><label for="note-{{ step.position }}">{% translate "Note (optional)" %}</label><input class="input" id="note-{{ step.position }}" name="note" maxlength="500"></div><div class="flex gap-2"><button class="btn btn-primary" formaction="{% url 'run-action' run.public_id 'approve' %}">{% translate "Approve" %}</button><button class="btn btn-danger" formaction="{% url 'run-action' run.public_id 'reject' %}">{% translate "Reject" %}</button></div></form>
+            {% else %}<p class="hint">{% translate "An owner or administrator needs to approve this." %}</p>{% endif %}</div>{% endif %}
+          {% if step.decided_by %}<p class="hint">{% if step.status == "rejected" %}{% blocktranslate with name=step.decided_by %}Rejected by {{ name }}{% endblocktranslate %}{% else %}{% blocktranslate with name=step.decided_by %}Approved by {{ name }}{% endblocktranslate %}{% endif %}{% if step.decision_note %}: {{ step.decision_note }}{% endif %}</p>{% endif %}
+        </div></li>{% endwith %}{% endfor %}</ol>
+      {% if can_control %}{% if run.is_active %}<form method="post" action="{% url 'run-action' run.public_id 'cancel' %}">{% csrf_token %}{% acting_for %}<button class="btn">{% translate "Stop this run" %}</button></form>{% elif run.can_retry %}<form method="post" action="{% url 'run-action' run.public_id 'retry' %}">{% csrf_token %}{% acting_for %}<button class="btn">{% translate "Retry failed step" %}</button></form>{% endif %}{% endif %}
+    </div>
+  </section>
+  <div class="grid gap-[var(--gap)] min-w-0">
+    <section class="panel" aria-labelledby="h-who"><div class="panel-head"><h2 id="h-who">{% translate "Authority" %}</h2></div><div class="panel-body"><dl class="facts"><dt>{% translate "Agent" %}</dt><dd>{{ run.agent.name|default:run.agent_key }}</dd><dt>{% translate "Acts for" %}</dt><dd>{{ run.delegated_by|default:"—" }}</dd>{% for item in inputs %}<dt>{{ item.label }}</dt><dd>{{ item.display }}</dd>{% endfor %}<dt>{% translate "External cost" %}</dt><dd>{% translate "None" %}</dd></dl></div></section>
+    <section class="panel" aria-labelledby="h-log"><div class="panel-head"><h2 id="h-log">{% translate "Run log" %}</h2></div><ul class="rows">{% include "shell/_events.html" %}</ul></section>
+  </div>
+</div>

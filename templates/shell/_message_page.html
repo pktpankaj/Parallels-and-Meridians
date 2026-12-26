@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% load i18n %}
+{% block body %}<main class="min-h-dvh grid place-items-center p-6"><div class="max-w-md grid gap-4"><p class="font-semibold">Parallels &amp; Meridians</p><h1>{% block heading %}{% endblock %}</h1><p>{% block text %}{% endblock %}</p><div class="flex gap-2">{% block action %}<a class="btn btn-primary" href="/">{% translate "Go to Home" %}</a>{% endblock %}</div></div></main>{% endblock %}

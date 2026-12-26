@@ -1,0 +1,1 @@
+:root{--accent:{{ accent }};--accent-strong:light-dark({{ strong_light }},{{ strong_dark }});--accent-soft:light-dark({{ soft_light }},{{ soft_dark }})}

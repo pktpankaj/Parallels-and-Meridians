@@ -1,0 +1,24 @@
+{% extends "app.html" %}{% load pnm %}
+{% block title %}Component showcase{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Component showcase</h1><p class="hint">Live components from the shared design system. Examples here do not change any data.</p></div></div>
+<section class="panel"><div class="panel-head"><h2>Colour roles</h2></div><div class="panel-body grid grid-cols-2 md:grid-cols-4 gap-4">
+  <div><div class="h-14 rounded-lg bg-navy border border-line"></div>Navy<br><code class="hint">#17243A</code></div>
+  <div><div class="h-14 rounded-lg bg-accent"></div>Accent, graphics only<br><code class="hint">accent</code></div>
+  <div><div class="h-14 rounded-lg bg-accent-strong"></div>Text and buttons<br><code class="hint">accent-strong</code></div>
+  <div><div class="h-14 rounded-lg bg-accent-soft border border-line"></div>Selection<br><code class="hint">accent-soft</code></div>
+</div></section>
+<section class="panel"><div class="panel-head"><h2>Type</h2></div><div class="panel-body grid gap-2"><p class="text-[1.625rem] font-semibold tracking-tight">Page title</p><p class="text-[1.0625rem] font-semibold">Section heading</p><p>Body text for everyday reading and forms.</p><p class="hint">Supporting detail and metadata.</p></div></section>
+<section class="panel"><div class="panel-head"><h2>Buttons</h2></div><div class="panel-body flex flex-wrap gap-3"><button type="button" class="btn btn-primary">Primary</button><button type="button" class="btn">Secondary</button><button type="button" class="btn btn-quiet">Quiet</button><button type="button" class="btn btn-danger">Destructive</button><button type="button" class="btn" disabled>Disabled</button><button type="button" class="btn btn-icon" aria-label="Search example">{% icon "search" %}</button></div></section>
+<section class="panel"><div class="panel-head"><h2>Fields</h2></div><div class="panel-body grid md:grid-cols-3 gap-4"><div class="field"><label for="ex1">Default</label><input class="input" id="ex1" placeholder="Example"></div><div class="field"><label for="ex2">With an error</label><input class="input" id="ex2" value="#77" aria-invalid="true" aria-describedby="ex2e"><span class="error-text" id="ex2e">Use a six-digit colour such as #7775D8.</span></div><div class="field"><label for="ex3">Choice</label><select class="input" id="ex3"><option>Comfortable</option><option>Compact</option></select></div></div></section>
+<section class="panel"><div class="panel-head"><h2>Agent run states</h2></div><div class="panel-body flex flex-wrap gap-2">{% for value, label in statuses %}{% status value label %}{% endfor %}</div></section>
+<section class="panel"><div class="panel-head"><h2>Approval card</h2></div><div class="panel-body"><div class="approval max-w-xl"><h3>Publish the theme to everyone</h3><table class="diff"><thead><tr><th scope="col">What changes</th><th scope="col">Now</th><th scope="col">After</th></tr></thead><tbody><tr><td>Brand colour</td><td>{% swatch "#7775D8" 16 %} #7775D8</td><td>{% swatch "#2F7D6B" 16 %} #2F7D6B</td></tr></tbody></table><p class="hint">Static example. Working approvals are on the agent run screen.</p></div></div></section>
+<section class="panel"><div class="panel-head"><h2>Page states</h2></div><div class="panel-body grid md:grid-cols-2 gap-4">
+  <div class="grid gap-2" aria-label="Loading example" role="group"><h3>Loading</h3><div class="skeleton w-3/4"></div><div class="skeleton w-full"></div><div class="skeleton w-1/2"></div></div>
+  <div><h3>Empty</h3><p class="hint">Nothing needs your decision.</p></div>
+  <div><h3>Error</h3><div class="notice notice-bad">{% icon "alert" %}That did not work. Try again.</div></div>
+  <div><h3>Offline</h3><div class="notice notice-warn">{% icon "alert" %}You are offline. Changes cannot be saved.</div></div>
+  <div><h3>Permission denied</h3><p class="hint">The control is not shown. A direct link explains who can grant access.</p></div>
+  <div><h3>Locked by plan</h3><button type="button" class="btn" hx-get="{% url 'feature-info' feature_key %}" hx-target="#drawer-content">{% icon "lock" 16 %}Integrations</button></div>
+</div></section>
+{% endblock %}
