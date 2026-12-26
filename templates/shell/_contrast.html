@@ -1,4 +1,5 @@
 {% load i18n pnm %}
+{% if accent_error %}<p class="error-text" id="accent-error">{{ accent_error }}</p>{% else %}
 <div class="grid gap-4">
   {% if audit.passed %}<div class="notice">{% icon "check" %}{% translate "This colour works. Every contrast check passes." %}</div>
   {% else %}<div class="notice notice-bad">{% icon "alert" %}<span>{% translate "This colour is too weak on some backgrounds, so it cannot go live." %}{% if suggested %} {% blocktranslate %}The nearest colour that passes is {{ suggested }}.{% endblocktranslate %}{% endif %}</span></div>
@@ -9,3 +10,4 @@
   </div>
   {% include "shell/_contrast_table.html" with checks=audit.checks %}
 </div>
+{% endif %}

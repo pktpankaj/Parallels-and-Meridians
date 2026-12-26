@@ -12,6 +12,7 @@ from apps.core.errors import ConflictError
 from apps.design import services
 from apps.design.models import ThemeVersion
 from apps.tenancy.context import tenant_context
+from tests.conftest import preview_of
 
 pytestmark = [
     pytest.mark.django_db(transaction=True),
@@ -64,8 +65,9 @@ def test_duplicate_requests_deliveries_and_decisions_apply_once(world):
         run = AgentRun.objects.get()
         together(world.org, *[lambda: runtime.advance(run.pk)] * 4)
         assert ThemeVersion.objects.count() == 1
+        seen = preview_of(run)
         decisions = together(
-            world.org, *[lambda: runtime.decide(owner, run, 2, approve=True).pk] * 4
+            world.org, *[lambda: runtime.decide(owner, run, 2, seen, approve=True).pk] * 4
         )
         assert sum(isinstance(d, ConflictError) for d in decisions) == 3
         together(world.org, *[lambda: runtime.advance(run.pk)] * 3)
@@ -89,7 +91,7 @@ def test_approvals_page_survives_decisions_in_flight(world):
     def decide():
         try:
             for run in runs:
-                runtime.decide(owner, run, 2, approve=False)
+                runtime.decide(owner, run, 2, preview_of(run), approve=False)
         finally:
             done.set()
         return "decided"
@@ -144,3 +146,45 @@ def test_parallel_password_guesses_cannot_exceed_the_limit(world):
     with mock.patch.object(forms, "authenticate", return_value=None) as checked:
         together(world.org, *[lambda: Client().post("/admin/login/", body).status_code] * 12)
     assert checked.call_count == 5
+
+
+def test_parallel_guesses_on_redis_share_one_limit(world, redis_cache):
+    from unittest import mock
+
+    from django.contrib.auth import forms
+    from django.test import Client
+
+    body = {"username": "owner@example.test", "password": "wrong"}
+    with mock.patch.object(forms, "authenticate", return_value=None) as checked:
+        together(
+            world.org,
+            *[
+                lambda url=url: Client().post(url, body).status_code
+                for url in ("/admin/login/", "/sign-in/") * 8
+            ],
+        )
+    assert checked.call_count == 5
+    keys = list(redis_cache.scan_iter(f"{redis_cache.prefix}*login-failures*"))
+    assert [redis_cache.pttl(key) > 0 for key in keys] == [True]
+
+
+def test_old_and_current_decisions_race(world):
+    """Only the decision about the pending preview counts, however the two arrive."""
+    from apps.core.models import AuditEvent
+    from tests.test_review import fail_and_retry
+
+    owner = world.access(world.owner)
+    with tenant_context(world.org):
+        run, stale = fail_and_retry(world)
+        current = preview_of(run)
+    results = together(
+        world.org,
+        *[
+            lambda p=p, a=a: runtime.decide(owner, run, 2, p, approve=a).pk
+            for p, a in [(stale, True), (stale, False), (current, True), (current, True)]
+        ],
+    )
+    assert sum(isinstance(r, ConflictError) for r in results) == 3, results
+    decided = AuditEvent.objects.filter(action__startswith="agents.approval.app")
+    assert decided.count() == 2  # The first round, and one now.
+    assert not AuditEvent.objects.filter(action="agents.approval.rejected").exists()

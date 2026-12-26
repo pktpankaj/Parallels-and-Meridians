@@ -4,9 +4,10 @@ class DomainError(Exception):
     code = "invalid"
     status = 400
 
-    def __init__(self, message, code=None):
+    def __init__(self, message, code=None, fields=None):
         super().__init__(message)
         self.message = message
+        self.fields = fields or {}  # Input name to message, so forms can point at the problem.
         if code:
             self.code = code
 

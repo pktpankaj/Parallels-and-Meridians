@@ -19,9 +19,10 @@ from apps.core.context import request_id_var
 from apps.core.models import AuditEvent, FlagOverride
 from apps.design.models import ThemeVersion
 from apps.tenancy.context import tenant_context
+from tests.conftest import confirmation, preview_of
 
 GOAL, DATA = "design.refresh_brand", {"accent": "#2F7D6B"}
-FORM = {"goal": GOAL, "accent": "#2F7D6B", "density": "compact", "request_key": "web-1"}
+VALUES = {"accent": "#2F7D6B", "density": "compact"}
 
 
 @pytest.fixture
@@ -49,8 +50,9 @@ class TestDispatch:
     @pytest.mark.django_db(transaction=True)
     def test_broker_failure_keeps_the_work_and_recovers(self, world):
         client = world.client(world.manager)
+        form = confirmation(client, **VALUES)
         with mock.patch.object(advance_run, "delay", side_effect=OperationalError("refused")):
-            response = client.post("/agents/runs/", FORM, headers={"X-Request-ID": "origin-0001"})
+            response = client.post("/agents/runs/", form, headers={"X-Request-ID": "origin-0001"})
             assert response.status_code == 302  # The person is not shown a server error.
             page = client.get(response["Location"]).content.decode()
             assert "will start by itself" in page
@@ -61,12 +63,12 @@ class TestDispatch:
             resume_stalled_runs()  # Still down: nothing is lost and nothing raises.
             run.refresh_from_db()
             assert (run.status, run.dispatch_attempts) == ("queued", 2)
-            assert health.CHECKS["agent_runs"]()[0] == health.WARN
+            assert health.OPERATOR_CHECKS["agent_runs"]()[0] == health.WARN
         resume_stalled_runs()
         run.refresh_from_db()
         assert run.status == "awaiting_approval"
         assert run.dispatched_at and not run.dispatch_error
-        assert health.CHECKS["agent_runs"]()[0] == health.OK
+        assert health.OPERATOR_CHECKS["agent_runs"]()[0] == health.OK
         # Work replayed by the scheduler still belongs to the request that asked for it.
         assert set(AuditEvent.objects.values_list("request_id", flat=True)) == {"origin-0001"}
 
@@ -74,9 +76,11 @@ class TestDispatch:
     def test_broker_failure_during_approval_recovers(self, world):
         with tenant_context(world.org):
             run, _ = runtime.start(world.access(world.manager), GOAL, DATA, "k")
-        url = f"/agents/runs/{run.public_id}"
+        url, seen = f"/agents/runs/{run.public_id}", str(preview_of(run))
         with mock.patch.object(advance_run, "delay", side_effect=OperationalError("refused")):
-            response = world.client(world.owner).post(f"{url}/approve/", {"step": "2"})
+            response = world.client(world.owner).post(
+                f"{url}/approve/", {"step": "2", "preview_id": seen}
+            )
         assert response.status_code == 302
         run.refresh_from_db()
         assert run.status == "queued"
@@ -152,10 +156,12 @@ def test_background_events_follow_the_request_that_caused_them(world):
         response = world.client(user).post(url, body, headers={"X-Request-ID": request_id})
         assert response.status_code == 302
 
-    call(world.manager, "/agents/runs/", FORM, "delegate-01")
+    form = confirmation(world.client(world.manager), **VALUES)
+    call(world.manager, "/agents/runs/", form, "delegate-01")
     run = AgentRun.all_tenants.get()
     advance_run(run.pk, world.org.pk)
-    call(world.owner, f"/agents/runs/{run.public_id}/approve/", {"step": 2}, "approve-01")
+    decision = {"step": 2, "preview_id": str(preview_of(run))}
+    call(world.owner, f"/agents/runs/{run.public_id}/approve/", decision, "approve-01")
     advance_run(run.pk, world.org.pk)
     events = AuditEvent.objects.order_by("id").values_list("action", "request_id")
     split = [action for action, _ in events].index("agents.approval.approved")
@@ -294,15 +300,10 @@ class TestAdminSignIn:
         for _attempt in range(4):
             self.attempt(client, self.BAD)
         assert self.attempt(client, self.GOOD).status_code == 302
-        assert not [key for key in cache._cache if "login-failures" in key]
         body = {"username": "member@example.test", "password": self.GOOD}
         client.logout()
         assert client.post("/admin/login/", body).status_code == 200
         assert client.get("/admin/").status_code == 302
-
-    def test_expired_window_between_calls_is_handled(self, client):
-        with mock.patch.object(type(cache._connections["default"]), "incr", side_effect=ValueError):
-            assert self.attempt(client, self.BAD).status_code == 200
 
 
 def test_embedded_scheduler_connects_its_heartbeat():

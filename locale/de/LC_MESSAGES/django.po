@@ -549,7 +549,7 @@ msgstr "Aktiv"
 msgid "Localization"
 msgstr "Lokalisierung"
 
-#: templates/shell/_nav.html
+#: templates/shell/_command.html
 msgid "Locked"
 msgstr "Gesperrt"
 
@@ -1132,6 +1132,12 @@ msgstr "Die Person, die diese Arbeit delegiert hat, hat keinen Zugriff mehr."
 msgid "The plan uses a tool this agent is not allowed to use."
 msgstr "Der Plan verwendet ein Werkzeug, das dieser Agent nicht nutzen darf."
 
+#: apps/agents/runtime.py
+msgid "The proposed change was updated after you opened it. Review it again."
+msgstr ""
+"Die vorgeschlagene Änderung wurde aktualisiert, nachdem Sie sie geöffnet haben. Prüfen Sie sie "
+"erneut."
+
 #: apps/access/catalogue.py
 msgid "The shared workspace for every team."
 msgstr "Der gemeinsame Arbeitsbereich für alle Teams."
@@ -1177,6 +1183,27 @@ msgstr "Diese Farbe funktioniert. Alle Kontrastprüfungen sind bestanden."
 #: templates/shell/module.html
 msgid "This module is planned and not built yet. The list below shows its intended screens."
 msgstr "Dieses Modul ist geplant und noch nicht gebaut. Die Liste zeigt die vorgesehenen Ansichten."
+
+#: apps/access/intent.py
+msgid ""
+"This page was opened for another organization. Nothing was changed. Check your organization, then "
+"try again."
+msgstr ""
+"Diese Seite wurde für eine andere Organisation geöffnet. Es wurde nichts geändert. Prüfen Sie Ihre"
+" Organisation und versuchen Sie es erneut."
+
+#: apps/shell/views.py
+msgid "This plan has expired. Ask for it again."
+msgstr "Dieser Plan ist abgelaufen. Fordern Sie ihn erneut an."
+
+#: apps/shell/views.py
+msgid "This plan was made for another organization or person. Nothing was started."
+msgstr ""
+"Dieser Plan wurde für eine andere Organisation oder Person erstellt. Es wurde nichts gestartet."
+
+#: apps/access/intent.py
+msgid "This request does not say which organization it is for."
+msgstr "Diese Anfrage nennt nicht die Organisation, für die sie gilt."
 
 #: apps/agents/runtime.py
 msgid "This request key was already used for different work."
@@ -1227,6 +1254,10 @@ msgstr "Macht aus einer Markenfarbe ein barrierearmes Design für die ganze Orga
 #: templates/shell/_contrast.html
 msgid "Use %(suggested)s"
 msgstr "%(suggested)s verwenden"
+
+#: apps/design/color.py
+msgid "Use a six-digit colour such as #7775D8."
+msgstr "Verwenden Sie eine sechsstellige Farbe wie #7775D8."
 
 #: templates/shell/design_studio.html
 msgid "Versions"
@@ -1334,6 +1365,10 @@ msgstr "Ihr Tarif"
 #: apps/access/policy.py
 msgid "Your role does not allow this action."
 msgstr "Ihre Rolle erlaubt diese Aktion nicht."
+
+#: templates/agents/_run.html
+msgid "Your role does not include the details of this step."
+msgstr "Ihre Rolle umfasst die Details dieses Schritts nicht."
 
 #: templates/403.html
 msgid ""

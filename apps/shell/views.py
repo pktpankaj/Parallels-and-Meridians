@@ -5,10 +5,12 @@ from urllib.parse import urlencode
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.core import signing
 from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.template.loader import render_to_string
 from django.templatetags.static import static
 from django.urls import reverse
 from django.utils.translation import gettext as _
@@ -17,12 +19,14 @@ from django.views.decorators.http import require_GET, require_POST
 
 from apps.access.catalogue import FEATURES, Perm, Plan, Role
 from apps.access.middleware import ORGANIZATION_KEY, PREVIEW_KEY
+from apps.access.policy import State
 from apps.agents import runtime
 from apps.agents.models import AgentRun
 from apps.agents.queries import pending_approvals, run_with_steps
 from apps.agents.registry import AGENTS, GOALS, Actor, execute
+from apps.agents.visibility import visible_error, visible_step
 from apps.core import flags, health
-from apps.core.errors import DomainError
+from apps.core.errors import ConflictError, DomainError
 from apps.core.models import AuditEvent
 from apps.design import color
 from apps.design.models import Density, ThemeVersion
@@ -86,7 +90,8 @@ def service_worker(request):
 
 @require_GET
 def offline(request):
-    return render(request, "shell/offline.html")
+    """Kept on the device, so it is rendered without the request: nothing personal can get in."""
+    return HttpResponse(render_to_string("shell/offline.html"))
 
 
 @cache_control(private=True, max_age=300)
@@ -131,15 +136,19 @@ def set_preview(request):
 @screen(Perm.HOME)
 def home(request):
     access = request.access
-    sees_agents = access.can(Perm.AGENTS_VIEW)
-    runs = AgentRun.objects.select_related("delegated_by") if sees_agents else None
+    runs = AgentRun.objects.select_related("delegated_by")
+    waiting = recent = ()
+    if access.decide(Perm.AGENTS_VIEW, runtime.FEATURE) == State.INCLUDED:
+        recent = list(runs[:5])
+        if access.can(Perm.AGENTS_APPROVE):
+            waiting = list(runs.filter(status=AgentRun.Status.AWAITING_APPROVAL)[:5])
     states = [module.state for module in MODULES.values()]
     return render(
         request,
         "shell/home.html",
         {
-            "waiting": runs.filter(status=AgentRun.Status.AWAITING_APPROVAL)[:5] if runs else [],
-            "recent_runs": runs[:5] if sees_agents else [],
+            "waiting": waiting,
+            "recent_runs": recent,
             "events": (
                 AuditEvent.objects.filter(organization=access.organization).select_related("user")[
                     :6
@@ -158,24 +167,32 @@ def home(request):
 
 @screen(Perm.HOME)
 def command(request):
-    """Search over places and outcomes this person can actually open."""
+    """Search with the same access decisions as the navigation: denied places never appear,
+    and places the plan locks are labelled and explain themselves."""
     query = request.GET.get("q", "").strip().lower()[:80]
     access = request.access
     pages = [
-        ("home", _("Home"), Perm.HOME),
-        ("approvals", _("Approvals"), Perm.AGENTS_APPROVE),
-        ("agents", _("Agents"), Perm.AGENTS_VIEW),
-        ("activity", _("Activity"), Perm.ACTIVITY),
-        ("design-studio", _("Design system studio"), Perm.THEME_VIEW),
-        ("components", _("Component showcase"), Perm.PLATFORM),
-        ("breakpoints", _("Breakpoint preview"), Perm.PLATFORM),
-        ("inventory", _("Feature inventory"), Perm.PLATFORM),
-        ("switches", _("Operational switches"), Perm.FLAGS),
-        ("diagnostics", _("Developer diagnostics"), Perm.DIAGNOSTICS),
+        ("home", _("Home"), Perm.HOME, None),
+        ("agents", _("Agents"), Perm.AGENTS_VIEW, runtime.FEATURE),
+        ("activity", _("Activity"), Perm.ACTIVITY, None),
+        ("design-studio", _("Design system studio"), Perm.THEME_VIEW, None),
+        ("components", _("Component showcase"), Perm.PLATFORM, None),
+        ("breakpoints", _("Breakpoint preview"), Perm.PLATFORM, None),
+        ("inventory", _("Feature inventory"), Perm.PLATFORM, None),
+        ("switches", _("Operational switches"), Perm.FLAGS, None),
+        ("diagnostics", _("Developer diagnostics"), Perm.DIAGNOSTICS, None),
     ]
+    # An inbox has nothing to discover while locked, so it is left out, as in the navigation.
+    if access.decide(Perm.AGENTS_APPROVE, runtime.FEATURE) == State.INCLUDED:
+        pages.insert(1, ("approvals", _("Approvals"), Perm.AGENTS_APPROVE, None))
     places = [
-        {"label": label, "hint": "", "url": reverse(route)}
-        for route, label, permission in pages
+        {
+            "label": label,
+            "hint": "",
+            "url": reverse(route),
+            "locked": feature if access.decide(permission, feature) != State.INCLUDED else "",
+        }
+        for route, label, permission, feature in pages
         if access.can(permission) and query in label.lower()
     ]
     if query:
@@ -188,6 +205,7 @@ def command(request):
                             "label": module.nav_label,
                             "hint": f"{module.code} · {module.state_label}",
                             "url": reverse("module", args=[module.code]),
+                            "locked": "" if item["access"] == State.INCLUDED else module.feature,
                         }
                     )
     goals = [
@@ -289,6 +307,7 @@ def inventory(request):
         "states": STATE_LABELS,
         "filters": {"q": params.get("q", ""), "group": group, "state": state},
         "sort": sort,
+        "sorts": {"module": "Module", "screen": "Screen", "area": "Area", "state": "State"},
         "direction": "desc" if descending else "asc",
         "query_string": _clean_view_query(params),
         "saved_views": SavedView.objects.filter(user=request.user, screen="inventory"),
@@ -362,11 +381,11 @@ def switches(request):
 
 @screen(Perm.DIAGNOSTICS)
 def diagnostics(request):
-    return render(
-        request,
-        "shell/diagnostics.html",
-        {"checks": health.run_checks(), "release": health.release()},
-    )
+    if request.access.can(Perm.OPERATOR):
+        context = {"checks": health.run_checks(operator=True), "release": health.release()}
+    else:
+        context = {"checks": health.tenant_view(health.run_checks())}
+    return render(request, "shell/diagnostics.html", context)
 
 
 @screen(Perm.PLATFORM)
@@ -398,19 +417,25 @@ def breakpoints(request):
 def design_studio(request):
     versions = list(ThemeVersion.objects.select_related("created_by", "based_on")[:20])
     live = live_version(request.access.organization)
-    accent = request.GET.get("accent") or (live.accent if live else color.BRAND_ACCENT)
+    accent = live.accent if live else color.BRAND_ACCENT
+    if "accent" in request.GET:
+        accent = request.GET["accent"].strip()[:32]
     try:
         audit = color.audit(accent)
-    except ValueError as exc:
-        messages.error(request, str(exc))
-        audit = color.audit(color.BRAND_ACCENT)
-    suggested = color.suggest(audit["accent"])
-    context = {
-        "audit": audit,
-        "suggested": suggested if suggested != audit["accent"] else None,
+    except ValueError as exc:  # Keep what was typed, and show no verdict about another colour.
+        context = {"accent": accent, "accent_error": str(exc)}
+    else:
+        suggested = color.suggest(audit["accent"])
+        context = {
+            "accent": audit["accent"],
+            "picker": audit["accent"].lower(),
+            "audit": audit,
+            "suggested": suggested if suggested != audit["accent"] else None,
+            "tokens": color.accent_tokens(audit["accent"]),
+        }
+    context |= {
         "density": request.GET.get("density") or (live.density if live else Density.COMFORTABLE),
         "densities": Density.choices,
-        "tokens": color.accent_tokens(audit["accent"]),
         "versions": versions,
         "live": live,
         "live_id": live.pk if live else None,
@@ -440,6 +465,10 @@ def theme_action(request, operation):
 # --------------------------------------------------------------- agents
 
 
+PLAN_SALT = "agents.plan"
+PLAN_MAX_AGE = 60 * 60
+
+
 def available_goals(access):
     """Goals whose non-approval steps this person could authorize."""
     from apps.agents.registry import ACTIONS
@@ -456,11 +485,11 @@ def available_goals(access):
     ]
 
 
-def _fields(goal, data):
+def _fields(goal, data, errors=None):
     fields = []
     for name, field in goal.input_serializer().fields.items():
         is_color = type(field).__name__ == "HexField"
-        value = data.get(name) or (color.BRAND_ACCENT if is_color else "")
+        value = data.get(name, color.BRAND_ACCENT if is_color else "")
         choices = getattr(field, "choices", {})
         fields.append(
             {
@@ -470,6 +499,7 @@ def _fields(goal, data):
                 "is_color": is_color,
                 "value": value,
                 "display": choices.get(value, value),
+                "error": (errors or {}).get(name, ""),
             }
         )
     return fields
@@ -517,8 +547,8 @@ def plan(request):
         context = {
             "goal": goal,
             "agent": AGENTS[goal.agent],
-            "fields": _fields(goal, data),
-            "error": exc.message,
+            "fields": _fields(goal, data, exc.fields),
+            "error": "" if exc.fields else exc.message,
         }
         return render(request, "agents/_delegate.html", context)
     from apps.agents.registry import ACTIONS
@@ -530,12 +560,22 @@ def plan(request):
             "goal": goal,
             "agent": AGENTS[goal.agent],
             "values": values,
+            # Start runs exactly what was shown here: for this person, organization and input.
+            "confirmation": signing.dumps(
+                {
+                    "organization": str(request.access.organization.public_id),
+                    "user": str(request.user.public_id),
+                    "goal": goal.key,
+                    "input": values,
+                    "key": uuid.uuid4().hex,
+                },
+                salt=PLAN_SALT,
+            ),
             "inputs": [
                 {"label": field["label"], "display": field["display"]}
                 for field in _fields(goal, values)
             ],
             "steps": [ACTIONS[step.action] for step in steps],
-            "request_key": uuid.uuid4().hex,
         },
     )
 
@@ -543,10 +583,18 @@ def plan(request):
 @screen(Perm.AGENTS_DELEGATE, runtime.FEATURE)
 @require_POST
 def start_run(request):
-    data = request.POST.dict()
-    run, _created = runtime.start(
-        request.access, data.get("goal", ""), data, data.get("request_key", "")
-    )
+    try:
+        plan = signing.loads(
+            request.POST.get("confirmation", ""), salt=PLAN_SALT, max_age=PLAN_MAX_AGE
+        )
+    except signing.BadSignature:
+        raise ConflictError(_("This plan has expired. Ask for it again.")) from None
+    confirmed_by = (plan["organization"], plan["user"])
+    if confirmed_by != (str(request.access.organization.public_id), str(request.user.public_id)):
+        raise ConflictError(
+            _("This plan was made for another organization or person. Nothing was started.")
+        )
+    run, _created = runtime.start(request.access, plan["goal"], plan["input"], plan["key"])
     return redirect("run", public_id=run.public_id)
 
 
@@ -563,10 +611,12 @@ def run(request, public_id):
     access = request.access
     context = {
         "run": found,
+        "run_error": visible_error(found, access),
         "inputs": _fields(found.goal, found.goal_input) if found.goal else [],
         "steps": [
             {
                 "step": step,
+                "seen": visible_step(step, access),
                 "can_decide": step.status == step.Status.AWAITING_APPROVAL
                 and access.can(Perm.AGENTS_APPROVE)
                 and step.action is not None
@@ -600,6 +650,7 @@ def run_action(request, public_id, operation):
             request.access,
             found,
             position,
+            request.POST.get("preview_id", ""),
             approve=operation == "approve",
             note=request.POST.get("note", ""),
         )

@@ -36,6 +36,8 @@ class AgentRun(TenantModel):
     request_id = models.CharField(max_length=64, blank=True)
     # Empty until the queue has accepted the run. See dispatch.py.
     dispatched_at = models.DateTimeField(null=True)
+    # Counts hand-overs to the queue. A late publisher may only report on its own hand-over.
+    dispatch_generation = models.PositiveIntegerField(default=0)
     dispatch_attempts = models.PositiveIntegerField(default=0)
     dispatch_error = models.CharField(max_length=100, blank=True)
     error = models.TextField(blank=True)
@@ -72,7 +74,11 @@ class AgentRun(TenantModel):
 
     @property
     def waiting_for_queue(self):
-        return self.status == self.Status.QUEUED and bool(self.dispatch_error)
+        return (
+            self.status == self.Status.QUEUED
+            and self.dispatched_at is None
+            and bool(self.dispatch_error)
+        )
 
     @property
     def can_retry(self):
@@ -97,6 +103,8 @@ class AgentStep(models.Model):
     input = models.JSONField(default=dict)
     status = models.CharField(max_length=20, choices=Status, default=Status.PENDING)
     preview = models.JSONField(default=list)
+    # New for every preview, even an identical one. A decision must name the one it is about.
+    preview_id = models.UUIDField(null=True)
     result = models.JSONField(default=dict)
     error = models.TextField(blank=True)
     attempts = models.PositiveSmallIntegerField(default=0)

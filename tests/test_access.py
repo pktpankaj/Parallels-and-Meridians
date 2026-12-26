@@ -110,7 +110,7 @@ def test_manager_can_draft_but_not_publish(world):
     client.post("/platform/design/draft/", {"accent": "#2F7D6B", "density": "compact"})
     version = ThemeVersion.all_tenants.get()
     client.post("/platform/design/publish/", {"version": str(version.public_id)})
-    assert not LiveTheme.objects.exists()
+    assert not LiveTheme.all_tenants.exists()
 
 
 def test_csrf_is_enforced(world):

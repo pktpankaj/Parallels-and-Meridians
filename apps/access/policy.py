@@ -7,7 +7,7 @@ from django.utils.translation import gettext as _
 
 from apps.core.errors import AccessDenied, FeatureLocked
 
-from .catalogue import FEATURES, PLAN_ORDER, ROLE_PERMISSIONS, Plan, Role
+from .catalogue import FEATURES, PLAN_ORDER, ROLE_PERMISSIONS, Perm, Plan, Role
 
 
 class State(StrEnum):
@@ -38,6 +38,8 @@ class Access:
     def for_membership(cls, membership, preview=None):
         role, plan = membership.role, membership.organization.plan
         permissions = ROLE_PERMISSIONS[Role(role)]
+        if membership.user and membership.user.is_staff:
+            permissions = permissions | {Perm.OPERATOR}
         if preview and preview.role:
             permissions = permissions & ROLE_PERMISSIONS[Role(preview.role)]
             role = preview.role

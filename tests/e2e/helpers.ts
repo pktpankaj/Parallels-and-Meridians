@@ -17,3 +17,20 @@ export async function noSidewaysScroll(page: Page) {
   );
   expect(overflow, `${page.url()} scrolls sideways`).toBeLessThanOrEqual(0);
 }
+
+/** A separate session, for tests that change session state such as organization or preview. */
+export async function signIn(page: Page, who: string, organization?: string) {
+  await page.goto("/sign-in/");
+  await page.getByLabel("Email").fill(`${who}@example.test`);
+  await page.getByLabel("Password").fill(process.env.E2E_PASSWORD ?? "");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Hello");
+  if (organization) await switchTo(page, organization);
+}
+
+export async function switchTo(page: Page, organization: string) {
+  await page.locator(".topbar .menu > summary").click();
+  await page.getByLabel("Organization", { exact: true }).selectOption({ label: organization });
+  await page.getByRole("button", { name: "Switch", exact: true }).click();
+  await expect(page.locator("main")).toContainText(organization);
+}

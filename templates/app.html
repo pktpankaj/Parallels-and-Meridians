@@ -78,8 +78,9 @@
   <div class="flex items-center justify-between px-4 py-3"><span class="font-semibold text-white">Parallels &amp; Meridians</span><button type="button" class="nav-link w-auto!" data-do="close" aria-label="{% translate 'Close' %}">{% icon "close" %}</button></div>
   {% include "shell/_nav.html" %}
 </dialog>
-<dialog id="drawer" class="drawer" aria-label="{% translate 'Details' %}"><div id="drawer-content"></div></dialog>
+<dialog id="drawer" class="drawer" aria-label="{% translate 'Details' %}" aria-labelledby="drawer-title"><div class="dialog-alert" role="alert"></div><div id="drawer-content"></div></dialog>
 <dialog id="palette" class="palette" aria-label="{% translate 'Search or run a command' %}">
+  <div class="dialog-alert" role="alert"></div>
   <div data-arrows>
     <div class="flex items-center gap-2 p-3 border-b border-line sticky top-0 bg-surface">
       <input class="input" type="search" name="q" autocomplete="off" aria-label="{% translate 'Search or run a command' %}" placeholder="{% translate 'Find a screen or an outcome' %}" hx-get="{% url 'command' %}" hx-trigger="palette-open, input changed delay:150ms" hx-target="#palette-results" hx-sync="this:replace">

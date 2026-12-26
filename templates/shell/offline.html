@@ -1,5 +1,13 @@
-{% extends "shell/_message_page.html" %}{% load i18n %}
-{% block title %}{% translate "You are offline" %}{% endblock %}
-{% block heading %}{% translate "You are offline" %}{% endblock %}
-{% block text %}{% translate "Reconnect to continue. Nothing you had saved is lost." %}{% endblock %}
-{% block action %}<a class="btn btn-primary" href="/">{% translate "Try again" %}</a>{% endblock %}
+{% load static i18n %}{% get_current_language as LANGUAGE_CODE %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+{# Stored on the device and shown to whoever uses it next. Keep it free of request data. #}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% translate "You are offline" %} · Parallels &amp; Meridians</title>
+  <meta name="theme-color" content="#17243A">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{% static 'dist/app.css' %}">
+</head>
+<body><main class="min-h-dvh grid place-items-center p-6"><div class="max-w-md grid gap-4"><p class="font-semibold">Parallels &amp; Meridians</p><h1>{% translate "You are offline" %}</h1><p>{% translate "Reconnect to continue. Nothing you had saved is lost." %}</p><div class="flex gap-2"><a class="btn btn-primary" href="/">{% translate "Try again" %}</a></div></div></main></body>
+</html>

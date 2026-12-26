@@ -4,6 +4,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from apps.core.errors import ConflictError, DomainError
+from apps.tenancy.context import CrossTenantWrite, current_organization_id
 from apps.tenancy.models import Organization
 
 from . import color
@@ -17,12 +18,16 @@ def live_version(organization):
 
 def _lock(organization):
     """Serialize theme changes per organization."""
+    if organization.pk != current_organization_id():
+        raise CrossTenantWrite("Themes change inside their own organization's context.")
     Organization.objects.select_for_update().get(pk=organization.pk)
 
 
-def get_version(public_id):
+def get_version(public_id, *, lock=False):
+    """A version of the active organization. Never trust one that the caller already holds."""
+    versions = ThemeVersion.objects.select_for_update() if lock else ThemeVersion.objects
     try:
-        return ThemeVersion.objects.get(public_id=public_id)
+        return versions.get(public_id=public_id)
     except ThemeVersion.DoesNotExist:
         raise DomainError(_("That theme version does not exist."), "not_found") from None
 
@@ -52,7 +57,7 @@ def create_draft(actor, *, accent, density=Density.COMFORTABLE):
 def publish(actor, version):
     organization = actor.organization
     _lock(organization)
-    version = ThemeVersion.objects.select_for_update().get(pk=version.pk)
+    version = get_version(version.public_id, lock=True)
     current = live_version(organization)
     if current == version:
         return version
@@ -79,6 +84,7 @@ def publish(actor, version):
 def restore(actor, version):
     organization = actor.organization
     _lock(organization)
+    version = get_version(version.public_id, lock=True)
     current = live_version(organization)
     if not version.published_at:
         raise ConflictError(_("Only a version that was live before can be restored."))

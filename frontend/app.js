@@ -10,7 +10,18 @@
     document.cookie = `${name}=${value};path=/;max-age=31536000;samesite=lax${location.protocol === "https:" ? ";secure" : ""}`;
   };
 
+  const clearDialogAlerts = () => {
+    for (const region of document.querySelectorAll(".dialog-alert")) region.textContent = "";
+  };
+
   const toast = (text, kind = "info") => {
+    // Content behind a modal dialog is neither visible nor announced, so errors go inside it.
+    const alert = kind === "error" && $("dialog[open] .dialog-alert");
+    if (alert) {
+      alert.textContent = text;
+      alert.scrollIntoView({ block: "nearest" });
+      return;
+    }
     const region = $("#toasts");
     const template = $("#toast-template");
     if (!region || !template) return;
@@ -117,12 +128,38 @@
     }
   };
 
+  // Closing a dialog returns focus to what opened it. Some browsers do not focus a clicked
+  // button, so the opener is remembered as well.
+  let opener = null;
+  drawer?.addEventListener("close", () => {
+    clearDialogAlerts();
+    if (document.activeElement === document.body && opener?.isConnected) opener.focus();
+  });
+
   document.addEventListener("htmx:afterSwap", (event) => {
     paintSample();
-    if (event.detail.target.id === "drawer-content" && !drawer.open) {
+    const { target, requestConfig } = event.detail;
+    if (target.id === "contrast") {
+      const accent = $("#accent");
+      if ($("#accent-error")) accent.setAttribute("aria-invalid", "true");
+      else accent.removeAttribute("aria-invalid");
+    }
+    if (target.id !== "drawer-content") return;
+    if (!drawer.open) {
       if (palette?.open) palette.close();
       if (navSheet?.open) navSheet.close();
+      opener = requestConfig.elt;
       drawer.showModal();
+    }
+    // Each step replaces the control that had focus. Start at the problem, or at the heading.
+    ($("[aria-invalid=true]", drawer) ?? $("#drawer-title", drawer))?.focus();
+  });
+  document.addEventListener("htmx:beforeRequest", clearDialogAlerts);
+  // Column headers sort the grid too, so the filter form follows the address.
+  document.addEventListener("htmx:pushedIntoHistory", () => {
+    const params = new URLSearchParams(location.search);
+    for (const control of document.querySelectorAll("[data-from-url]")) {
+      if (params.has(control.name)) control.value = params.get(control.name);
     }
   });
   document.addEventListener("htmx:sendError", () => toast(document.body.dataset.offline, "error"));

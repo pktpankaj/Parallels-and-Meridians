@@ -80,9 +80,18 @@ CHECKS = {
 }
 
 
-def run_checks():
+# Facts about every organization's work together. Never part of a probe or a tenant's page.
+OPERATOR_CHECKS = {}
+
+
+def tenant_view(checks):
+    """What an organization may know about the shared platform: which part, and does it work."""
+    return [{"name": c["name"], "state": c["state"]} for c in checks if c["name"] in CHECKS]
+
+
+def run_checks(*, operator=False):
     results = []
-    for name, check in CHECKS.items():
+    for name, check in (CHECKS | OPERATOR_CHECKS if operator else CHECKS).items():
         started = time.perf_counter()
         try:
             state, detail = check()

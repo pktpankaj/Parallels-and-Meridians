@@ -50,9 +50,14 @@ class Perm:
     AGENTS_APPROVE = "agents.approve"
     ACTIVITY = "activity.view"
     PREVIEW = "access.preview"
+    # Platform operators only: details of infrastructure that all organizations share.
+    OPERATOR = "platform.operator"
 
 
-ALL_PERMISSIONS = frozenset(value for name, value in vars(Perm).items() if not name.startswith("_"))
+# No tenant role includes OPERATOR. See Access.for_membership.
+ALL_PERMISSIONS = frozenset(
+    value for name, value in vars(Perm).items() if not name.startswith("_")
+) - {Perm.OPERATOR}
 
 _VIEWER = frozenset({Perm.HOME, Perm.COMMERCIAL, Perm.OPERATIONS, Perm.CUSTOMERS, Perm.TALENT})
 _MEMBER = _VIEWER | {Perm.PEOPLE}

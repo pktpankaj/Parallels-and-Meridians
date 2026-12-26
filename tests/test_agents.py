@@ -10,6 +10,7 @@ from apps.design import services
 from apps.design.models import ThemeVersion
 from apps.tenancy.context import tenant_context
 from apps.tenancy.models import Membership
+from tests.conftest import preview_of
 
 GOAL = "design.refresh_brand"
 PALE = {"accent": "#FFE070", "density": "compact"}
@@ -30,7 +31,9 @@ def start(tenant, django_capture_on_commit_callbacks):
 def decide(tenant, django_capture_on_commit_callbacks):
     def _decide(run, approve=True, user=None, before=None):
         with django_capture_on_commit_callbacks(execute=True):
-            runtime.decide(tenant.access(user or tenant.owner), run, 2, approve=approve)
+            runtime.decide(
+                tenant.access(user or tenant.owner), run, 2, preview_of(run), approve=approve
+            )
             if before:
                 before()
         run.refresh_from_db()
@@ -68,13 +71,13 @@ def test_rejection_changes_nothing_live(tenant, start, decide):
     assert run.status == "partial"  # The draft exists, so this is not a clean cancel.
     assert services.live_version(tenant.org) is None
     with pytest.raises(ConflictError):
-        runtime.decide(tenant.access(tenant.owner), run, 2, approve=True)
+        runtime.decide(tenant.access(tenant.owner), run, 2, preview_of(run), approve=True)
 
 
 def test_delegator_without_approval_right_cannot_approve(tenant, start):
     run = start()
     with pytest.raises(AccessDenied):
-        runtime.decide(tenant.access(tenant.manager), run, 2, approve=True)
+        runtime.decide(tenant.access(tenant.manager), run, 2, preview_of(run), approve=True)
 
 
 def test_delegator_losing_access_stops_the_run(tenant, start, decide):
@@ -107,7 +110,7 @@ def test_kill_switch_blocks_start_and_approval(tenant, start):
     run = start()
     flags.set_flag(registry.Actor(tenant.access(tenant.owner)), "agents.execution", False)
     with pytest.raises(ConflictError):
-        runtime.decide(tenant.access(tenant.owner), run, 2, approve=True)
+        runtime.decide(tenant.access(tenant.owner), run, 2, preview_of(run), approve=True)
     with pytest.raises(ConflictError):
         runtime.start(tenant.access(tenant.manager), GOAL, PALE, "key-2")
 
@@ -251,7 +254,8 @@ class TestApi:
         assert outsider.get(url).status_code == 404
         assert outsider.get("/api/v1/runs").json()["count"] == 0
         assert outsider.get(f"/agents/runs/{created.json()['id']}/").status_code == 404
-        decision = {"step": 2, "approve": True}
+        preview_id = manager.get(url).json()["steps"][2]["preview_id"]
+        decision = {"step": 2, "approve": True, "preview_id": preview_id}
         assert self.post(outsider, f"{url}/decision", decision).status_code == 404
         assert self.post(manager, f"{url}/decision", decision).status_code == 403
         assert (

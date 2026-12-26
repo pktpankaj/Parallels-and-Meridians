@@ -25,14 +25,19 @@ BATCH = 500
 
 
 def publish_after_commit(run):
-    transaction.on_commit(lambda: publish(run.pk, run.organization_id), robust=True)
+    args = run.pk, run.organization_id, run.dispatch_generation
+    transaction.on_commit(lambda: publish(*args), robust=True)
 
 
-def publish(run_pk, organization_pk):
-    """Try once and record the outcome. Never raises for a queue failure."""
+def publish(run_pk, organization_pk, generation):
+    """Try once and record the outcome. Never raises for a queue failure.
+
+    The run may be queued again while this is in progress, for example by an approval. The
+    outcome then belongs to a finished hand-over and must not touch the current one.
+    """
     from .tasks import advance_run
 
-    row = AgentRun.all_tenants.filter(pk=run_pk)
+    row = AgentRun.all_tenants.filter(pk=run_pk, dispatch_generation=generation)
     try:
         advance_run.delay(run_pk, organization_pk)
     except Exception as exc:  # Any transport may raise its own type. The run stays saved.
@@ -61,10 +66,9 @@ def waiting(now=None):
 def sweep():
     """Publish everything that is waiting. Stops at the first failure: the queue is still down."""
     published = 0
-    for run_pk, organization_pk in list(
-        waiting().order_by("pk").values_list("pk", "organization_id")[:BATCH]
-    ):
-        if not publish(run_pk, organization_pk):
+    runs = waiting().order_by("pk").values_list("pk", "organization_id", "dispatch_generation")
+    for run in list(runs[:BATCH]):
+        if not publish(*run):
             break
         published += 1
     if published:

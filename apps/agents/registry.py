@@ -67,6 +67,14 @@ class Action:
     handler: Callable[[Actor, dict], dict]
     preview: Callable[[Actor, dict], list] | None = None
     feature: str | None = None
+    # Who may read the step's preview, result and error afterwards. Default: who may run it.
+    view_permission: str = ""
+    # Narrows a stored result to what this viewer may see.
+    project: Callable[[Access, dict], dict] | None = None
+
+    def __post_init__(self):
+        if not self.view_permission:
+            object.__setattr__(self, "view_permission", self.permission)
 
     @property
     def needs_approval(self):
@@ -146,8 +154,11 @@ def resolve_input(data, results):
 def validated(serializer_class, data):
     serializer = serializer_class(data=data)
     if not serializer.is_valid():
-        messages = [str(error) for errors in serializer.errors.values() for error in errors]
-        raise DomainError(" ".join(messages))
+        fields = {
+            name: " ".join(str(error) for error in errors)
+            for name, errors in serializer.errors.items()
+        }
+        raise DomainError(" ".join(fields.values()), fields=fields)
     return dict(serializer.validated_data)
 
 

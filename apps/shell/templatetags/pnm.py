@@ -3,6 +3,7 @@ from django.utils.html import format_html
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
 
+from apps.access.intent import FIELD
 from apps.agents.registry import AGENTS
 
 register = template.Library()
@@ -48,6 +49,16 @@ STATUS = {
     "failed": ("bad", "alert"),
     "rejected": ("bad", "close"),
 }
+
+
+@register.simple_tag(takes_context=True)
+def acting_for(context):
+    """Put in every form that changes tenant data. See apps/access/intent.py."""
+    return format_html(
+        '<input type="hidden" name="{}" value="{}">',
+        FIELD,
+        context["access"].organization.public_id,
+    )
 
 
 @register.simple_tag

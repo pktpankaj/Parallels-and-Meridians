@@ -43,6 +43,12 @@ def _diagnose(actor, data):
     }
 
 
+def _project_diagnostics(access, result):
+    if access.can(Perm.OPERATOR) or "checks" not in result:
+        return result
+    return result | {"checks": health.tenant_view(result["checks"])}
+
+
 def _set_flag(actor, data):
     flags.set_flag(actor, data["flag"], data["enabled"])
     return {"flag": data["flag"], "enabled": data["enabled"]}
@@ -62,6 +68,7 @@ register_action(
         risk=Risk.READ,
         input_serializer=EmptyInput,
         handler=_diagnose,
+        project=_project_diagnostics,
     )
 )
 register_action(

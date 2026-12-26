@@ -9,6 +9,7 @@ Rules enforced here, on the server, for every caller:
 """
 
 import logging
+import uuid
 
 from django.db import IntegrityError, transaction
 from django.utils import timezone
@@ -41,6 +42,7 @@ def _queue(run):
     run.status = Run.QUEUED
     run.request_id = request_id_var.get() or run.request_id
     run.dispatched_at, run.dispatch_attempts, run.dispatch_error = None, 0, ""
+    run.dispatch_generation += 1
     run.save()
     dispatch.publish_after_commit(run)
 
@@ -195,7 +197,7 @@ def _advance_one(run_pk):
 
 
 def _pause_for_approval(run, step, action, actor, data):
-    step.preview = action.preview(actor, data)
+    step.preview, step.preview_id = action.preview(actor, data), uuid.uuid4()
     step.status = Step.AWAITING_APPROVAL
     step.save()
     run.status = Run.AWAITING_APPROVAL
@@ -243,13 +245,20 @@ def _locked(run):
 
 
 @transaction.atomic
-def decide(access, run, position, *, approve, note=""):
+def decide(access, run, position, preview_id, *, approve, note=""):
+    """Record a decision about the exact preview the person saw."""
     access.require(Perm.AGENTS_APPROVE, FEATURE)
     run = _locked(run)
     step = run.steps.filter(position=position).first()
     if run.status != Run.AWAITING_APPROVAL or step is None or step.status != Step.AWAITING_APPROVAL:
         raise ConflictError(_("This approval was already decided."))
+    if not preview_id or str(preview_id) != str(step.preview_id):
+        raise ConflictError(
+            _("The proposed change was updated after you opened it. Review it again."),
+            "stale_preview",
+        )
     access.require(step.action.permission, step.action.feature)
+    access.require(step.action.view_permission)
     if approve:
         _require_execution_enabled(access.organization)
     step.decided_by, step.decided_at, step.decision_note = access.user, timezone.now(), note[:500]
@@ -294,7 +303,13 @@ def retry(access, run):
         raise ConflictError(_("Only a failed step can be retried."))
     # A retried consequential step needs a fresh approval, because the facts may have changed.
     run.steps.filter(status__in=[Step.FAILED, Step.SKIPPED]).update(
-        status=Step.PENDING, error="", decided_by=None, decided_at=None, finished_at=None
+        status=Step.PENDING,
+        error="",
+        preview=[],
+        preview_id=None,
+        decided_by=None,
+        decided_at=None,
+        finished_at=None,
     )
     run.error, run.finished_at = "", None
     _queue(run)

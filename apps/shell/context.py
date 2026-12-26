@@ -29,7 +29,7 @@ def shell(request):
         "theme_key": f"{access.organization.public_id}-{theme.number if theme else 0}",
         "pending_approvals": (
             AgentRun.objects.filter(status=AgentRun.Status.AWAITING_APPROVAL).count()
-            if access.can(Perm.AGENTS_APPROVE)
+            if access.decide(Perm.AGENTS_APPROVE, "agents.core") == "included"
             else 0
         ),
         "roles": Role.choices,

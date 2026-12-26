@@ -32,7 +32,7 @@ This uses SQLite and runs background tasks inline. For the supported setup, inst
 .venv/bin/ruff check . && .venv/bin/ruff format --check .
 .venv/bin/python scripts/messages.py check          # FR, ES, IT, DE complete
 .venv/bin/python manage.py sync_catalogue --check   # module list matches docs/
-.venv/bin/pytest -n 4                               # add DB_* to include MySQL lock tests
+.venv/bin/pytest -n 4                               # add DB_* for MySQL lock tests, REDIS_URL for the Redis limiter
 ```
 
 ### Browser tests

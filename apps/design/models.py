@@ -37,7 +37,7 @@ class ThemeVersion(TenantModel):
         return f"v{self.number}"
 
 
-class LiveTheme(models.Model):
+class LiveTheme(TenantModel):
     """One row per organization, so two themes can never be live at once."""
 
     organization = models.OneToOneField(
@@ -45,6 +45,9 @@ class LiveTheme(models.Model):
     )
     version = models.ForeignKey(ThemeVersion, on_delete=models.PROTECT, related_name="+")
     updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta(TenantModel.Meta):
+        pass
 
     def __str__(self):
         return f"{self.organization}: {self.version}"

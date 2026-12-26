@@ -38,7 +38,7 @@ def test_cannot_switch_to_an_organization_without_membership(world):
 
 def test_switching_changes_context_and_forged_session_falls_back(world):
     Membership.objects.create(organization=world.other, user=world.owner, role="viewer")
-    client = world.client(world.owner)
+    client = world.client(world.owner, org=False)
     assert client.get("/api/v1/context").json()["organization"]["name"] == "Atelier"
     client.post("/organization/", {"organization": str(world.org.public_id)})
     assert client.get("/api/v1/context").json()["role"] == "owner"

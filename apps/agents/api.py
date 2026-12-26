@@ -6,23 +6,34 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.access.catalogue import FEATURES, Perm
+from apps.access.intent import HEADER
 
 from . import runtime
 from .models import AgentRun, AgentStep
 from .queries import run_with_steps, runs_with_steps
 from .registry import ACTIONS, AGENTS, GOALS
+from .visibility import visible_error, visible_step
 
 
 class StepSerializer(serializers.ModelSerializer):
+    """Needs the viewer's access in its context and fails without it."""
+
+    withheld = serializers.BooleanField(read_only=True, default=False)
+
+    def to_representation(self, step):
+        return super().to_representation(step) | visible_step(step, self.context["access"])
+
     class Meta:
         model = AgentStep
         fields = [
             "position",
             "action_key",
             "status",
+            "preview_id",
             "preview",
             "result",
             "error",
+            "withheld",
             "attempts",
             "decided_at",
             "decision_note",
@@ -34,6 +45,10 @@ class RunSerializer(serializers.ModelSerializer):
     delegated_by = serializers.UUIDField(source="delegated_by.public_id", default=None)
     steps = StepSerializer(many=True)
     waiting_for_queue = serializers.BooleanField()
+    error = serializers.SerializerMethodField()
+
+    def get_error(self, run) -> str:
+        return visible_error(run, self.context["access"])
 
     class Meta:
         model = AgentRun
@@ -59,8 +74,19 @@ class DelegateSerializer(serializers.Serializer):
 
 class DecisionSerializer(serializers.Serializer):
     step = serializers.IntegerField(min_value=0)
+    preview_id = serializers.UUIDField(help_text="The step's preview_id, as shown to the person.")
     approve = serializers.BooleanField()
     note = serializers.CharField(max_length=500, allow_blank=True, default="")
+
+
+ACTING_FOR = OpenApiParameter(
+    HEADER,
+    str,
+    OpenApiParameter.HEADER,
+    required=True,
+    description="The organization ID from /context that this change is for. "
+    "Refused with 409 organization_changed when it is no longer the active one.",
+)
 
 
 class ContextView(APIView):
@@ -132,6 +158,9 @@ class RunListView(ListAPIView):
             return AgentRun.all_tenants.none()
         return AgentRun.objects.all()
 
+    def get_serializer_context(self):
+        return {"request": self.request, "access": getattr(self.request, "access", None)}
+
     def paginate_queryset(self, queryset):
         keys = [run.pk for run in super().paginate_queryset(queryset)]
         loaded = runs_with_steps(keys)
@@ -141,7 +170,8 @@ class RunListView(ListAPIView):
         request=DelegateSerializer,
         responses={201: RunSerializer, 200: RunSerializer},
         parameters=[
-            OpenApiParameter("Idempotency-Key", str, OpenApiParameter.HEADER, required=True)
+            ACTING_FOR,
+            OpenApiParameter("Idempotency-Key", str, OpenApiParameter.HEADER, required=True),
         ],
     )
     def post(self, request):
@@ -155,7 +185,7 @@ class RunListView(ListAPIView):
         )
         run = run_with_steps(run.public_id)
         code = status.HTTP_201_CREATED if created else status.HTTP_200_OK
-        return Response(RunSerializer(run).data, status=code)
+        return Response(RunSerializer(run, context=self.get_serializer_context()).data, status=code)
 
 
 class RunView(APIView):
@@ -163,7 +193,8 @@ class RunView(APIView):
     required_feature = runtime.FEATURE
 
     def respond(self, public_id):
-        return Response(RunSerializer(self.find(public_id)).data)
+        context = {"access": self.request.access}
+        return Response(RunSerializer(self.find(public_id), context=context).data)
 
     def find(self, public_id):
         run = run_with_steps(public_id)
@@ -180,7 +211,7 @@ class RunDecisionView(RunView):
     required_permission = Perm.AGENTS_APPROVE
     http_method_names = ["post"]
 
-    @extend_schema(request=DecisionSerializer, responses=RunSerializer)
+    @extend_schema(request=DecisionSerializer, responses=RunSerializer, parameters=[ACTING_FOR])
     def post(self, request, public_id):
         body = DecisionSerializer(data=request.data)
         body.is_valid(raise_exception=True)
@@ -189,6 +220,7 @@ class RunDecisionView(RunView):
             request.access,
             self.find(public_id),
             data["step"],
+            data["preview_id"],
             approve=data["approve"],
             note=data["note"],
         )
@@ -199,7 +231,7 @@ class RunCancelView(RunView):
     required_permission = Perm.AGENTS_DELEGATE
     http_method_names = ["post"]
 
-    @extend_schema(request=None, responses=RunSerializer)
+    @extend_schema(request=None, responses=RunSerializer, parameters=[ACTING_FOR])
     def post(self, request, public_id):
         runtime.cancel(request.access, self.find(public_id))
         return self.respond(public_id)
@@ -209,7 +241,7 @@ class RunRetryView(RunView):
     required_permission = Perm.AGENTS_DELEGATE
     http_method_names = ["post"]
 
-    @extend_schema(request=None, responses=RunSerializer)
+    @extend_schema(request=None, responses=RunSerializer, parameters=[ACTING_FOR])
     def post(self, request, public_id):
         runtime.retry(request.access, self.find(public_id))
         return self.respond(public_id)

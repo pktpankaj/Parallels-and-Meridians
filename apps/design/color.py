@@ -2,6 +2,8 @@
 
 import re
 
+from django.utils.translation import gettext as _
+
 LIGHT_CANVAS = "#F8F9FC"
 LIGHT_SURFACE = "#FFFFFF"
 DARK_CANVAS = "#0F1829"
@@ -18,7 +20,7 @@ _HEX = re.compile(r"#[0-9A-Fa-f]{6}")
 def normalize(value):
     value = str(value).strip()
     if not _HEX.fullmatch(value):
-        raise ValueError("Use a six-digit colour such as #7775D8.")
+        raise ValueError(_("Use a six-digit colour such as #7775D8."))
     return value.upper()
 
 

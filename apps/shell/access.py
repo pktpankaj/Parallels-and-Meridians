@@ -10,6 +10,7 @@ from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 
 from apps.access.catalogue import FEATURES, Plan
+from apps.access.intent import require_intent
 from apps.access.policy import State
 from apps.core.errors import DomainError
 
@@ -48,6 +49,14 @@ def screen(permission, feature=None):
             access = request.access
             if access is None:
                 return render(request, "shell/no_organization.html", status=403)
+            try:
+                require_intent(request)
+            except DomainError as exc:
+                if request.method == "GET":  # The page itself is out of date, so reload it.
+                    if request.htmx:
+                        return HttpResponse(headers={"HX-Refresh": "true"})
+                    return HttpResponse(str(exc.message), status=exc.status)
+                return problem(request, exc)
             state = access.decide(permission, feature)
             if state == State.DENIED:
                 return render(request, "403.html", status=403)

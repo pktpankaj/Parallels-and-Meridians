@@ -13,7 +13,7 @@
   <script src="{% static 'dist/htmx.min.js' %}" defer></script>
   <script src="{% static 'dist/app.js' %}" defer></script>
 </head>
-<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}' data-offline="{% translate 'You appear to be offline. Nothing was sent.' %}" data-failed="{% translate 'That did not work. Try again.' %}">
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"{% if access %}, "X-Organization": "{{ access.organization.public_id }}"{% endif %}}' data-offline="{% translate 'You appear to be offline. Nothing was sent.' %}" data-failed="{% translate 'That did not work. Try again.' %}">
 {% block body %}{% endblock %}
 <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
 <template id="toast-template"><div class="toast" data-dismissable><span class="flex-1 py-1" data-text></span><button type="button" class="btn btn-quiet btn-icon" data-do="dismiss" aria-label="{% translate 'Dismiss' %}">{% load pnm %}{% icon "close" 16 %}</button></div></template>
