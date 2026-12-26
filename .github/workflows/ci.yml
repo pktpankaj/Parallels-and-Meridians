@@ -46,7 +46,7 @@ jobs:
         run: |
           python manage.py migrate -v0
           python manage.py seed_demo --password "$E2E_PASSWORD" > /dev/null
-          celery -A config worker -c 2 --loglevel WARNING &
+          celery -A config worker -B -c 2 --loglevel WARNING &
           python manage.py runserver 127.0.0.1:8000 --noreload &
-          timeout 30 sh -c 'until curl -sf http://127.0.0.1:8000/readyz; do sleep 1; done'
+          timeout 60 sh -c 'until curl -sf http://127.0.0.1:8000/readyz; do sleep 1; done'
           npx playwright test

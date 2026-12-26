@@ -18,8 +18,10 @@ from django.utils.translation import gettext as _
 from apps.access.catalogue import Perm
 from apps.access.policy import access_for
 from apps.core import flags
+from apps.core.context import request_id_var
 from apps.core.errors import AccessDenied, ConflictError, DomainError
 
+from . import dispatch
 from .models import AgentRun, AgentStep
 from .registry import ACTIONS, AGENTS, GOALS, Actor, resolve_input, validated
 
@@ -34,10 +36,13 @@ def _require_execution_enabled(organization):
         raise ConflictError(_("Agent execution is switched off for this organization."))
 
 
-def _enqueue(run):
-    from .tasks import advance_run
-
-    transaction.on_commit(lambda: advance_run.delay(run.pk, run.organization_id))
+def _queue(run):
+    """Mark the run as ready for a worker. Call inside the transaction that made it so."""
+    run.status = Run.QUEUED
+    run.request_id = request_id_var.get() or run.request_id
+    run.dispatched_at, run.dispatch_attempts, run.dispatch_error = None, 0, ""
+    run.save()
+    dispatch.publish_after_commit(run)
 
 
 def _finish(run, status, error=""):
@@ -64,6 +69,8 @@ def plan(access, goal_key, data):
         raise DomainError(_("That goal does not exist."), "not_found")
     values = validated(goal.input_serializer, data)
     steps = goal.planner(values)
+    if not steps:
+        raise ValueError(f"The planner for {goal.key} returned no steps.")
     allowed = AGENTS[goal.agent].tools
     for step in steps:
         if step.action not in allowed:
@@ -98,7 +105,7 @@ def start(access, goal_key, data, idempotency_key):
                 for index, step in enumerate(steps)
             )
             Actor(access).record("agents.run.delegated", run, {"goal": goal.key, "input": values})
-            _enqueue(run)
+            _queue(run)
     except IntegrityError:
         existing = AgentRun.objects.get(idempotency_key=idempotency_key)
         return _same_request(existing, access, goal, values), False
@@ -119,9 +126,13 @@ def _same_request(run, access, goal, values):
 def advance(run_pk):
     """Run steps until the work finishes or needs a person. Safe to call more than once."""
     language = AgentRun.objects.values_list("language", flat=True).get(pk=run_pk)
-    with override(language):
-        while _advance_one(run_pk):
-            pass
+    token = request_id_var.set(request_id_var.get())
+    try:
+        with override(language):
+            while _advance_one(run_pk):
+                pass
+    finally:
+        request_id_var.reset(token)
 
 
 @transaction.atomic
@@ -129,6 +140,10 @@ def _advance_one(run_pk):
     run = AgentRun.objects.select_for_update().select_related("organization").get(pk=run_pk)
     if run.status not in (Run.QUEUED, Run.RUNNING):
         return False
+    # Read under the lock, so events carry the request that caused this part of the work, also
+    # when the message was replayed by the scheduler.
+    if run.request_id:
+        request_id_var.set(run.request_id)
 
     access = access_for(run.delegated_by, run.organization) if run.delegated_by_id else None
     try:
@@ -246,9 +261,7 @@ def decide(access, run, position, *, approve, note=""):
         {"step": step.position + 1, "action": step.action_key, "note": step.decision_note},
     )
     if approve:
-        run.status = Run.QUEUED
-        run.save(update_fields=["status", "updated_at"])
-        _enqueue(run)
+        _queue(run)
     else:
         _finish(run, _stopped_status(run, Run.CANCELLED), _("A person rejected the change."))
     return run
@@ -283,8 +296,7 @@ def retry(access, run):
     run.steps.filter(status__in=[Step.FAILED, Step.SKIPPED]).update(
         status=Step.PENDING, error="", decided_by=None, decided_at=None, finished_at=None
     )
-    run.status, run.error, run.finished_at = Run.QUEUED, "", None
-    run.save()
+    run.error, run.finished_at = "", None
+    _queue(run)
     Actor(access).record("agents.run.retried", run)
-    _enqueue(run)
     return run

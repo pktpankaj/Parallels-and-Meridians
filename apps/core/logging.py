@@ -7,7 +7,9 @@ from .context import request_id_var
 
 class RequestIdFilter(logging.Filter):
     def filter(self, record):
-        record.request_id = request_id_var.get()
+        # Django logs error responses after the middleware has finished, but attaches the request.
+        request = getattr(record, "request", None)
+        record.request_id = request_id_var.get() or getattr(request, "request_id", "")
         return True
 
 

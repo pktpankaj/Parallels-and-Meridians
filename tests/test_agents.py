@@ -215,7 +215,8 @@ def test_stalled_runs_are_requeued(tenant, start):
 
     run, _ = runtime.start(tenant.access(tenant.manager), GOAL, PALE, "lost-message")
     assert run.status == "queued"
-    AgentRun.objects.filter(pk=run.pk).update(updated_at=timezone.now() - timedelta(hours=1))
+    long_ago = timezone.now() - timedelta(hours=1)
+    AgentRun.objects.filter(pk=run.pk).update(updated_at=long_ago, dispatched_at=long_ago)
     resume_stalled_runs()
     run.refresh_from_db()
     assert run.status == "awaiting_approval"

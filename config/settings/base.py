@@ -163,10 +163,21 @@ CELERY_TASK_REJECT_ON_WORKER_LOST = True
 CELERY_TASK_TIME_LIMIT = 300
 CELERY_WORKER_PREFETCH_MULTIPLIER = 1
 CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
+# Fail fast when the broker is down: the run is already saved and the scheduler will queue it.
+CELERY_BROKER_CONNECTION_TIMEOUT = 2
+CELERY_BROKER_TRANSPORT_OPTIONS = {"socket_connect_timeout": 2, "socket_timeout": 5}
+CELERY_TASK_PUBLISH_RETRY_POLICY = {
+    "max_retries": 1,
+    "interval_start": 0,
+    "interval_step": 0.1,
+    "interval_max": 0.2,
+}
+CELERY_WORKER_HIJACK_ROOT_LOGGER = False  # Keep structured logs with request IDs in workers.
 CELERY_BEAT_SCHEDULE = {
     "resume-stalled-agent-runs": {
         "task": "apps.agents.tasks.resume_stalled_runs",
-        "schedule": 60.0,
+        "schedule": 15.0,
+        "options": {"expires": 15},  # Do not pile up while no worker is running.
     },
 }
 
@@ -188,6 +199,7 @@ LOGGING = {
 RELEASE_SHA = env.text("RELEASE_SHA", "")
 
 UNFOLD = {
+    "LOGIN": {"form": "apps.identity.forms.AdminSignInForm"},
     "SITE_TITLE": "Parallels & Meridians",
     "SITE_HEADER": "Parallels & Meridians",
     "SITE_SUBHEADER": "Connected Work administration",

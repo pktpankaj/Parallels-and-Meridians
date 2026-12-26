@@ -1195,6 +1195,11 @@ msgstr "Cette version a déjà été en ligne. Utilisez plutôt Rétablir."
 msgid "This view has too many filters to save."
 msgstr "Cette vue a trop de filtres pour être enregistrée."
 
+#: templates/agents/_run.html
+msgid "This work is saved, but the task queue is not available. It will start by itself."
+msgstr ""
+"Ce travail est enregistré, mais la file de tâches est indisponible. Il démarrera automatiquement."
+
 #: apps/shell/catalogue.json
 msgid "Time"
 msgstr "Temps"

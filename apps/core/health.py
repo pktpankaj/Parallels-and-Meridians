@@ -11,6 +11,8 @@ from django.core.cache import cache
 from django.db import connection
 from django.db.migrations.executor import MigrationExecutor
 
+SCHEDULED_TASK = "apps.agents.tasks.resume_stalled_runs"
+
 OK, WARN, FAIL = "ok", "warning", "failed"
 
 
@@ -46,8 +48,25 @@ def _broker():
     from config.celery import app
 
     with app.connection_for_read() as conn:
-        conn.ensure_connection(max_retries=1, timeout=2)
+        conn.ensure_connection(max_retries=1, interval_start=0, timeout=2)
     return OK, "Broker reachable"
+
+
+def beat(process):
+    cache.set(f"heartbeat:{process}", time.time(), 24 * 60 * 60)
+
+
+def _heartbeat(process, limit):
+    def check():
+        if settings.CELERY_TASK_ALWAYS_EAGER:
+            return WARN, "Not needed, tasks run inline"
+        last = cache.get(f"heartbeat:{process}")
+        if last is None:
+            return FAIL, "No heartbeat received"
+        age = max(0, round(time.time() - last))
+        return (OK if age <= limit else FAIL), f"Last heartbeat {age} s ago"
+
+    return check
 
 
 CHECKS = {
@@ -55,6 +74,9 @@ CHECKS = {
     "migrations": _migrations,
     "cache": _cache,
     "task_queue": _broker,
+    # Limits allow a few missed beats: workers report every 10 s, the scheduler every 15 s.
+    "worker": _heartbeat("worker", 45),
+    "scheduler": _heartbeat("scheduler", 60),
 }
 
 

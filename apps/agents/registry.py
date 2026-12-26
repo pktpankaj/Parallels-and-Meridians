@@ -13,6 +13,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from enum import StrEnum
 
+from django.db import transaction
 from rest_framework import serializers
 
 from apps.access.policy import Access
@@ -154,4 +155,5 @@ def execute(actor, action_key, data):
     """The manual path: a person runs an action directly, with the same checks as an agent."""
     action = ACTIONS[action_key]
     actor.access.require(action.permission, action.feature)
-    return action.handler(actor, action.validate(data))
+    with transaction.atomic():
+        return action.handler(actor, action.validate(data))

@@ -1,6 +1,7 @@
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers, status
-from rest_framework.generics import ListAPIView, get_object_or_404
+from rest_framework.exceptions import NotFound
+from rest_framework.generics import ListAPIView
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -8,6 +9,7 @@ from apps.access.catalogue import FEATURES, Perm
 
 from . import runtime
 from .models import AgentRun, AgentStep
+from .queries import run_with_steps, runs_with_steps
 from .registry import ACTIONS, AGENTS, GOALS
 
 
@@ -31,6 +33,7 @@ class RunSerializer(serializers.ModelSerializer):
     id = serializers.UUIDField(source="public_id")
     delegated_by = serializers.UUIDField(source="delegated_by.public_id", default=None)
     steps = StepSerializer(many=True)
+    waiting_for_queue = serializers.BooleanField()
 
     class Meta:
         model = AgentRun
@@ -40,6 +43,7 @@ class RunSerializer(serializers.ModelSerializer):
             "goal_key",
             "goal_input",
             "status",
+            "waiting_for_queue",
             "error",
             "delegated_by",
             "created_at",
@@ -126,7 +130,12 @@ class RunListView(ListAPIView):
     def get_queryset(self):
         if getattr(self, "swagger_fake_view", False):
             return AgentRun.all_tenants.none()
-        return AgentRun.objects.select_related("delegated_by").prefetch_related("steps")
+        return AgentRun.objects.all()
+
+    def paginate_queryset(self, queryset):
+        keys = [run.pk for run in super().paginate_queryset(queryset)]
+        loaded = runs_with_steps(keys)
+        return [loaded[key] for key in keys if key in loaded]
 
     @extend_schema(
         request=DelegateSerializer,
@@ -144,7 +153,7 @@ class RunListView(ListAPIView):
             body.validated_data["input"],
             request.headers.get("Idempotency-Key", ""),
         )
-        run = self.get_queryset().get(pk=run.pk)
+        run = run_with_steps(run.public_id)
         code = status.HTTP_201_CREATED if created else status.HTTP_200_OK
         return Response(RunSerializer(run).data, status=code)
 
@@ -157,8 +166,10 @@ class RunView(APIView):
         return Response(RunSerializer(self.find(public_id)).data)
 
     def find(self, public_id):
-        runs = AgentRun.objects.select_related("delegated_by").prefetch_related("steps")
-        return get_object_or_404(runs, public_id=public_id)
+        run = run_with_steps(public_id)
+        if run is None:
+            raise NotFound
+        return run
 
     @extend_schema(responses=RunSerializer)
     def get(self, request, public_id):

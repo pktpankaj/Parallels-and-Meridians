@@ -72,3 +72,75 @@ def test_duplicate_requests_deliveries_and_decisions_apply_once(world):
         run.refresh_from_db()
         assert run.status == "completed"
         assert services.live_version(world.org).number == 1
+
+
+def test_approvals_page_survives_decisions_in_flight(world):
+    """Readers load every approval view while owners decide. Nothing may fail or look mixed."""
+    manager, owner = world.access(world.manager), world.access(world.owner)
+    with tenant_context(world.org):
+        runs = [
+            runtime.start(manager, "design.refresh_brand", {"accent": "#2F7D6B"}, f"r{n}")[0]
+            for n in range(12)
+        ]
+        assert AgentRun.objects.filter(status="awaiting_approval").count() == 12
+    done = threading.Event()
+    mixed = []
+
+    def decide():
+        try:
+            for run in runs:
+                runtime.decide(owner, run, 2, approve=False)
+        finally:
+            done.set()
+        return "decided"
+
+    def read():
+        client, loads = world.client(world.owner), 0
+        while not done.is_set() or loads < 3:
+            assert client.get("/approvals/").status_code == 200
+            for run in client.get("/api/v1/runs").json()["results"]:
+                waiting = any(s["status"] == "awaiting_approval" for s in run["steps"])
+                if waiting != (run["status"] == "awaiting_approval"):
+                    mixed.append(run)
+            loads += 1
+        return loads
+
+    results = together(world.org, decide, read, read, read)
+    assert "decided" in results
+    assert all(r == "decided" or isinstance(r, int) for r in results), results
+    assert mixed == []
+
+
+def test_parallel_switch_changes_leave_a_true_history(world):
+    from apps.core import flags
+    from apps.core.models import AuditEvent
+
+    actor = Actor(world.access(world.owner))
+    results = together(
+        world.org,
+        *[
+            lambda v=v: flags.set_flag(actor, "agents.execution", v).enabled
+            for v in (False, True) * 3
+        ],
+    )
+    assert not [r for r in results if isinstance(r, Exception)], results
+    history = [e.metadata for e in AuditEvent.objects.order_by("id")]
+    assert len(history) == 6
+    state = True
+    for entry in history:
+        assert entry["before"] is state
+        state = entry["enabled"]
+    assert flags.is_enabled("agents.execution", world.org) is state
+
+
+def test_parallel_password_guesses_cannot_exceed_the_limit(world):
+    from unittest import mock
+
+    from django.contrib.auth import forms
+
+    body = {"username": "owner@example.test", "password": "wrong"}
+    from django.test import Client
+
+    with mock.patch.object(forms, "authenticate", return_value=None) as checked:
+        together(world.org, *[lambda: Client().post("/admin/login/", body).status_code] * 12)
+    assert checked.call_count == 5

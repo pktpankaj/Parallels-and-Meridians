@@ -19,6 +19,7 @@ from apps.access.catalogue import FEATURES, Perm, Plan, Role
 from apps.access.middleware import ORGANIZATION_KEY, PREVIEW_KEY
 from apps.agents import runtime
 from apps.agents.models import AgentRun
+from apps.agents.queries import pending_approvals, run_with_steps
 from apps.agents.registry import AGENTS, GOALS, Actor, execute
 from apps.core import flags, health
 from apps.core.errors import DomainError
@@ -550,10 +551,10 @@ def start_run(request):
 
 
 def _run_or_404(public_id):
-    return get_object_or_404(
-        AgentRun.objects.select_related("delegated_by").prefetch_related("steps__decided_by"),
-        public_id=public_id,
-    )
+    found = run_with_steps(public_id)
+    if found is None:
+        raise Http404
+    return found
 
 
 @screen(Perm.AGENTS_VIEW, runtime.FEATURE)
@@ -617,17 +618,8 @@ def run_action(request, public_id, operation):
 
 @screen(Perm.AGENTS_APPROVE, runtime.FEATURE)
 def approvals(request):
-    runs = (
-        AgentRun.objects.filter(status=AgentRun.Status.AWAITING_APPROVAL)
-        .select_related("delegated_by")
-        .prefetch_related("steps")
-        .order_by("id")
-    )
-    page = Paginator(runs, 20).get_page(request.GET.get("page"))
-    rows = [
-        {"run": item, "step": next(s for s in item.steps.all() if s.status == "awaiting_approval")}
-        for item in page
-    ]
+    page = Paginator(pending_approvals(), 20).get_page(request.GET.get("page"))
+    rows = [{"run": step.run, "step": step} for step in page]
     return render(request, "agents/approvals.html", {"page": page, "rows": rows})
 
 

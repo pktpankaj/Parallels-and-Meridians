@@ -30,6 +30,16 @@
 
 The two included agents follow fixed rules. **No AI model is connected.** M30 can register a model-backed planner behind the same `Goal` contract.
 
+## Background work
+
+- **Nothing is lost when the queue is down.** The run row is saved with the work it describes. If publishing fails, the person sees that the work is waiting, and the scheduler publishes it within about 25 seconds of the queue returning. Lost messages are republished after 6 minutes.
+- **Replays are safe** for actions that only change the database (rule 3). `dispatched_at`, `dispatch_attempts` and `dispatch_error` record each hand-over.
+- **Tracing:** background audit events carry the ID of the request that caused them, including after a replay. Any Celery task gets the same ID in its logs. A run's own ID links all its requests.
+- **Readiness:** `/readyz` returns 503 when the database, migrations, cache, queue, worker or scheduler fails. Workers report every 10 seconds and the scheduler every 15, so a stop shows after 45 to 60 seconds. `/healthz` covers the web process only. Do not start workers with `--without-heartbeat`.
+- Run exactly one scheduler: `celery -A config beat`, or `worker -B` with a single worker.
+
+Load balancers should decide deliberately which probe to use. With `/readyz`, a stopped worker also takes the web pages out of rotation, although they still work and save new runs.
+
 ## Acceptance journey
 
 Manager enters a brand colour → agent checks contrast and corrects it → draft theme → owner sees before and after → approves → theme is live for the organization → owner restores an earlier version. The same steps work by hand in the Design system studio. Covered by `tests/test_agents.py` and `tests/e2e/journey.spec.ts`.
@@ -52,5 +62,8 @@ Manager enters a brand colour → agent checks contrast and corrects it → draf
 - **Translations** were machine-written and need a native review. Developer screens are English only.
 - **Not built from the M01 list:** block editor, view switcher and interface composer labs, resizable panes, cell editing. They belong with the M07 data-view engine.
 - **Offline** shows a safe page only. Field modules own offline work.
+- **Sign-in limits** use the address the web server sees. Behind Nginx that is the proxy until trusted proxy headers are configured (M33), so the limit is then per account. Guessing one password across many accounts is not limited yet (M02).
+- **Cache outage:** sign-in and API calls fail while Redis is down, because their limits cannot be checked. Signed-in pages keep working. Use a separate Redis for the queue to limit the impact.
+- **Approval form** identifies the step, not the exact preview shown. If a run fails and is retried while an old page is open, that page can approve the newer preview.
 - **CI** is manual and has not been run, because automatic runs cost money.
 - **Not tested:** load, screen readers by hand, Safari, Firefox.

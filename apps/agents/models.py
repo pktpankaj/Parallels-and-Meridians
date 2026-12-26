@@ -32,6 +32,12 @@ class AgentRun(TenantModel):
     # Results and errors are written in the language of the person who delegated the work.
     language = models.CharField(max_length=10, default="en")
     idempotency_key = models.CharField(max_length=64)
+    # The request that last queued this run. Background audit events and logs carry it.
+    request_id = models.CharField(max_length=64, blank=True)
+    # Empty until the queue has accepted the run. See dispatch.py.
+    dispatched_at = models.DateTimeField(null=True)
+    dispatch_attempts = models.PositiveIntegerField(default=0)
+    dispatch_error = models.CharField(max_length=100, blank=True)
     error = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -63,6 +69,10 @@ class AgentRun(TenantModel):
     @property
     def is_active(self):
         return self.status in self.ACTIVE
+
+    @property
+    def waiting_for_queue(self):
+        return self.status == self.Status.QUEUED and bool(self.dispatch_error)
 
     @property
     def can_retry(self):
