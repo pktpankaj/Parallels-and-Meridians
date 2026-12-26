@@ -1,0 +1,10 @@
+# Runtime dependencies. Django stays on the 5.2 LTS line.
+Django==5.2.20
+djangorestframework==3.18.3
+django-unfold==0.113.0
+django-htmx==1.29.0
+drf-spectacular==0.30.0
+celery==5.7.0
+redis==8.2.1
+whitenoise==6.12.0
+gunicorn==27.0.1

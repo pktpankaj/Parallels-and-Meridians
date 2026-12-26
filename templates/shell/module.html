@@ -1,0 +1,12 @@
+{% extends "app.html" %}{% load i18n pnm %}
+{% block title %}{{ module.nav_label }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="crumbs">{{ module.group.label }}</p><h1>{{ module.nav_label }}</h1></div>{% status module.state module.state_label %}</div>
+{% if module.state == "planned" %}<div class="notice">{% icon "clock" %}<span>{% translate "This module is planned and not built yet. The list below shows its intended screens." %}</span></div>
+{% elif module.state == "foundation" %}<div class="notice">{% icon "activity" %}<span>{% translate "Parts of this module work today. The rest is planned." %}</span></div>{% endif %}
+<section class="panel" aria-labelledby="h-screens">
+  <div class="panel-head"><h2 id="h-screens">{% translate "Screens" %}</h2><span class="hint" lang="en">{{ module.code }} {{ module.name }}</span></div>
+  <ul class="rows" lang="en">{% for row in rows %}<li><span class="flex-1">{% if row.route and row.route != "login" %}<a href="{% url row.route %}">{{ row.screen }}</a>{% else %}{{ row.screen }}{% endif %}</span>{% status row.state row.state_label %}</li>{% endfor %}</ul>
+</section>
+<section class="panel" aria-labelledby="h-journey"><div class="panel-head"><h2 id="h-journey">{% translate "Outcome it must deliver" %}</h2></div><p class="panel-body" lang="en">{{ module.journey }}</p></section>
+{% endblock %}

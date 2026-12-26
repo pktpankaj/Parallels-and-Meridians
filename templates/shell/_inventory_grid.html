@@ -1,0 +1,18 @@
+{% load pnm %}
+<div class="panel overflow-hidden" data-arrows>
+  <div class="overflow-x-auto"><table class="grid-table stack">
+    <caption class="sr-only">Planned and built screens for all 40 modules</caption>
+    <thead><tr>{% for header in headers %}<th scope="col"{% if header.active %} aria-sort="{% if header.descending %}descending{% else %}ascending{% endif %}"{% endif %}><a href="?{{ header.query }}" hx-get="?{{ header.query }}" hx-target="#grid" hx-push-url="true">{{ header.label }}{% if header.active %}<span aria-hidden="true">{% if header.descending %}↓{% else %}↑{% endif %}</span>{% endif %}</a></th>{% endfor %}</tr></thead>
+    <tbody>{% for row in page %}<tr>
+      <td><button type="button" class="row-link" data-stop hx-get="{% url 'inventory-item' row.module.code %}" hx-target="#drawer-content">{{ row.screen }}</button></td>
+      {% if "module" not in hidden %}<td data-label="Module"><span class="tabular-nums">{{ row.module.code }}</span> {{ row.module.name }}</td>{% endif %}
+      {% if "area" not in hidden %}<td data-label="Area">{{ row.area }}</td>{% endif %}
+      {% if "state" not in hidden %}<td>{% status row.state row.state_label %}</td>{% endif %}
+    </tr>{% empty %}<tr><td colspan="4" class="hint">No screens match these filters. <a href="{% url 'inventory' %}">Clear filters</a></td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% include "shell/_pager.html" %}
+</div>
+<div class="flex flex-wrap items-end gap-3 mt-4">
+  <form method="post" action="{% url 'save-view' %}" class="flex items-end gap-2">{% csrf_token %}<input type="hidden" name="query" value="{{ query_string }}"><div class="field"><label for="view-name">Save this view as</label><input class="input" id="view-name" name="name" maxlength="60" required></div><button class="btn">Save view</button></form>
+  <a class="btn ml-auto" href="?{{ query_string }}&amp;format=csv">Export CSV</a>
+</div>

@@ -1,0 +1,17 @@
+{% load i18n pnm %}
+<div class="drawer-head"><h2>{% if goal %}{{ goal.label }}{% else %}{% translate "Delegate an outcome" %}{% endif %}</h2><button type="button" class="btn btn-quiet btn-icon" data-do="close" aria-label="{% translate 'Close' %}">{% icon "close" %}</button></div>
+{% if goal %}
+<form class="drawer-body" method="post" action="{% url 'plan' %}" hx-post="{% url 'plan' %}" hx-target="#drawer-content">
+  <input type="hidden" name="goal" value="{{ goal.key }}">
+  <p>{{ goal.outcome }}</p>
+  <p class="hint">{{ agent.name }}: {{ agent.purpose }}</p>
+  {% if error %}<div class="notice notice-bad" role="alert">{% icon "alert" %}{{ error }}</div>{% endif %}
+  {% for field in fields %}<div class="field"><label for="d-{{ field.name }}">{{ field.label }}</label>
+    {% if field.choices %}<select class="input" id="d-{{ field.name }}" name="{{ field.name }}">{% for value, label in field.choices %}<option value="{{ value }}"{% if value == field.value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+    {% elif field.is_color %}<div class="flex gap-2" data-color-pair><input type="color" class="input input-color" value="{{ field.value|lower }}" aria-label="{% translate 'Colour picker' %}"><input class="input" id="d-{{ field.name }}" name="{{ field.name }}" value="{{ field.value }}" maxlength="7" required></div>
+    {% else %}<input class="input" id="d-{{ field.name }}" name="{{ field.name }}" value="{{ field.value }}" required>{% endif %}</div>{% endfor %}
+  <div class="flex gap-2"><button class="btn btn-primary">{% translate "See the plan" %}</button><button type="button" class="btn" hx-get="{% url 'delegate' %}" hx-target="#drawer-content">{% translate "Back" %}</button></div>
+</form>
+{% else %}
+<div data-arrows>{% for item in goals %}<button type="button" class="option border-b border-line" data-stop hx-get="{% url 'delegate' %}?goal={{ item.key }}" hx-target="#drawer-content"><span class="flex-1"><strong class="font-semibold">{{ item.label }}</strong><br><span class="hint">{{ item.outcome }}</span></span>{% icon "chevron" %}</button>{% empty %}<p class="empty">{% translate "No outcome is available for your role." %}</p>{% endfor %}</div>
+{% endif %}

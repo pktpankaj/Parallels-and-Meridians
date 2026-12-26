@@ -1,0 +1,47 @@
+{% extends "app.html" %}{% load i18n pnm %}
+{% block title %}{% translate "Home" %}{% endblock %}
+{% block content %}
+<div class="graticule rounded-xl px-6 py-7 md:px-8 md:py-9">
+  <h1>{% blocktranslate with name=request.user.get_short_name %}Hello, {{ name }}{% endblocktranslate %}</h1>
+  <p class="mt-1 text-[#c6cfe0]">{{ access.organization.name }}</p>
+</div>
+<div class="split">
+  <div class="grid gap-[var(--gap)] min-w-0">
+    {% if can|has:Perm.AGENTS_APPROVE and agents_state == "included" %}
+    <section class="panel" aria-labelledby="h-wait">
+      <div class="panel-head"><h2 id="h-wait">{% translate "Waiting for approval" %}</h2>{% if waiting %}<a href="{% url 'approvals' %}">{% translate "See all" %}</a>{% endif %}</div>
+      {% if waiting %}<ul class="rows">{% for run in waiting %}<li><a class="row-link flex-1" href="{% url 'run' run.public_id %}">{{ run.goal.label|default:run.goal_key }}</a><span class="hint hidden md:inline">{{ run.delegated_by }}</span>{% status run.status run.get_status_display %}</li>{% endfor %}</ul>
+      {% else %}<p class="empty">{% translate "Nothing needs your decision." %}</p>{% endif %}
+    </section>
+    {% endif %}
+    {% if goals %}
+    <section class="panel" aria-labelledby="h-goals">
+      <div class="panel-head"><h2 id="h-goals">{% translate "Outcomes you can delegate" %}</h2></div>
+      <ul class="rows">{% for goal in goals %}<li><span class="flex-1"><strong class="font-semibold">{{ goal.label }}</strong><br><span class="hint">{{ goal.outcome }}</span></span><button type="button" class="btn" hx-get="{% url 'delegate' %}?goal={{ goal.key }}" hx-target="#drawer-content" aria-label="{% translate 'Delegate' %}: {{ goal.label }}">{% translate "Delegate" %}</button></li>{% endfor %}</ul>
+    </section>
+    {% elif agents_state == "locked" %}
+    <section class="panel"><div class="panel-body flex items-center gap-4">{% icon "lock" 22 %}<span class="flex-1">{% translate "Delegate outcomes to agents that ask before they act." %}</span><button type="button" class="btn" hx-get="{% url 'feature-info' 'agents.core' %}" hx-target="#drawer-content">{% translate "See what it takes" %}</button></div></section>
+    {% endif %}
+    {% if can|has:Perm.AGENTS_VIEW and agents_state == "included" %}
+    <section class="panel" aria-labelledby="h-runs">
+      <div class="panel-head"><h2 id="h-runs">{% translate "Recent agent work" %}</h2><a href="{% url 'agents' %}">{% translate "See all" %}</a></div>
+      {% if recent_runs %}<ul class="rows">{% for run in recent_runs %}<li><a class="row-link flex-1" href="{% url 'run' run.public_id %}">{{ run.goal.label|default:run.goal_key }}</a>{% status run.status run.get_status_display %}</li>{% endfor %}</ul>
+      {% else %}<p class="empty">{% translate "No agent has worked here yet." %}</p>{% endif %}
+    </section>
+    {% endif %}
+    {% if not can|has:Perm.AGENTS_VIEW %}<section class="panel"><p class="empty">{% translate "Your tasks will appear here as modules open. Use the menu to see what is planned." %}</p></section>{% endif %}
+  </div>
+  <div class="grid gap-[var(--gap)] min-w-0">
+    <section class="panel" aria-labelledby="h-mods">
+      <div class="panel-head"><h2 id="h-mods">{% translate "Platform modules" %}</h2>{% if can|has:Perm.PLATFORM %}<a href="{% url 'inventory' %}">{% translate "Inventory" %}</a>{% endif %}</div>
+      <ul class="rows">{% for item in state_counts %}<li>{% status item.state item.label %}<span class="ml-auto tabular-nums font-semibold">{{ item.count }}</span></li>{% endfor %}</ul>
+    </section>
+    {% if can|has:Perm.ACTIVITY %}
+    <section class="panel" aria-labelledby="h-act">
+      <div class="panel-head"><h2 id="h-act">{% translate "Activity" %}</h2><a href="{% url 'activity' %}">{% translate "See all" %}</a></div>
+      <ul class="rows">{% include "shell/_events.html" %}</ul>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

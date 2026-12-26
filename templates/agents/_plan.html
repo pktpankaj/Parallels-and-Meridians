@@ -1,0 +1,10 @@
+{% load i18n pnm %}
+<div class="drawer-head"><h2>{% translate "Proposed plan" %}</h2><button type="button" class="btn btn-quiet btn-icon" data-do="close" aria-label="{% translate 'Close' %}">{% icon "close" %}</button></div>
+<form class="drawer-body" method="post" action="{% url 'start-run' %}">{% csrf_token %}
+  <input type="hidden" name="goal" value="{{ goal.key }}"><input type="hidden" name="request_key" value="{{ request_key }}">
+  {% for name, value in values.items %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+  <p><strong class="font-semibold">{{ goal.label }}</strong><br><span class="hint">{{ goal.outcome }}</span></p>
+  <ol class="timeline">{% for action in steps %}<li><span class="node">{{ forloop.counter }}</span><div><strong class="font-semibold">{{ action.label }}</strong><br>{% if action.needs_approval %}{% translate "Waits for approval" as word %}{% status "awaiting_approval" word %}{% elif action.risk == "read" %}<span class="hint">{% translate "Reads only" %}</span>{% else %}<span class="hint">{% translate "Creates a draft, nothing goes live" %}</span>{% endif %}</div></li>{% endfor %}</ol>
+  <dl class="facts">{% for item in inputs %}<dt>{{ item.label }}</dt><dd>{{ item.display }}</dd>{% endfor %}<dt>{% translate "Agent" %}</dt><dd>{{ agent.name }}</dd><dt>{% translate "Acts for" %}</dt><dd>{{ request.user }}</dd><dt>{% translate "Organization" %}</dt><dd>{{ access.organization.name }}</dd><dt>{% translate "External cost" %}</dt><dd>{% translate "None" %}</dd></dl>
+  <div class="flex gap-2"><button class="btn btn-primary">{% translate "Start" %}</button><button type="button" class="btn" hx-get="{% url 'delegate' %}?goal={{ goal.key }}{% for name, value in values.items %}&amp;{{ name }}={{ value|urlencode }}{% endfor %}" hx-target="#drawer-content">{% translate "Back" %}</button></div>
+</form>

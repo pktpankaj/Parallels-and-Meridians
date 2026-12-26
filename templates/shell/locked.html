@@ -1,0 +1,3 @@
+{% extends "app.html" %}{% load i18n pnm %}
+{% block title %}{{ feature.label }}{% endblock %}
+{% block content %}<div class="panel max-w-xl"><div class="panel-body grid gap-4"><h1 class="flex items-center gap-2">{% icon "lock" 24 %}{{ feature.label }}</h1>{% include "shell/_locked_body.html" %}</div></div>{% endblock %}

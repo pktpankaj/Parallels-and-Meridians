@@ -1,0 +1,15 @@
+{% extends "app.html" %}{% load pnm %}
+{% block title %}Feature inventory{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Feature inventory</h1><p class="hint">Every screen in the 40-module plan. State comes from the code, not the plan.</p></div></div>
+{% if saved_views %}<div class="flex flex-wrap gap-2 items-center" role="group" aria-label="Saved views">{% for view in saved_views %}<span class="inline-flex"><a class="btn rounded-r-none!" href="?{{ view.query }}">{{ view.name }}</a><form method="post" action="{% url 'delete-view' view.pk %}">{% csrf_token %}<button class="btn btn-icon rounded-l-none! border-l-0!" aria-label="Delete view {{ view.name }}">{% icon "close" 14 %}</button></form></span>{% endfor %}</div>{% endif %}
+<form class="flex flex-wrap items-end gap-3" method="get" hx-get="{% url 'inventory' %}" hx-target="#grid" hx-push-url="true" hx-trigger="submit, change from:#group, change from:#state, change from:#columns, input changed delay:250ms from:#q" hx-sync="this:replace">
+  <input type="hidden" name="sort" value="{{ sort }}"><input type="hidden" name="dir" value="{{ direction }}">
+  <div class="field flex-1 min-w-48 max-w-sm"><label for="q">Search</label><input class="input" type="search" id="q" name="q" value="{{ filters.q }}"></div>
+  <div class="field"><label for="group">Area</label><select class="input" id="group" name="group"><option value="">All areas</option>{% for g in groups %}<option value="{{ g.key }}"{% if g.key == filters.group %} selected{% endif %}>{{ g.label }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="state">State</label><select class="input" id="state" name="state"><option value="">Any state</option>{% for value, label in states.items %}<option value="{{ value }}"{% if value == filters.state %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+  <details class="menu"><summary class="btn">Columns</summary><fieldset class="menu-body" id="columns"><legend class="sr-only">Hide columns</legend>{% for key, label in columns.items %}<label><input type="checkbox" name="hide" value="{{ key }}"{% if key in hidden %} checked{% endif %}> Hide {{ label }}</label>{% endfor %}</fieldset></details>
+  <noscript><button class="btn">Apply</button></noscript>
+</form>
+<div id="grid">{% include "shell/_inventory_grid.html" %}</div>
+{% endblock %}

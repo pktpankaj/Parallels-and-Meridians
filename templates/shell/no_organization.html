@@ -1,0 +1,5 @@
+{% extends "shell/_message_page.html" %}{% load i18n %}
+{% block title %}{% translate "No active organization" %}{% endblock %}
+{% block heading %}{% translate "No active organization" %}{% endblock %}
+{% block text %}{% translate "Your account is not an active member of any organization. Ask an administrator to add you." %}{% endblock %}
+{% block action %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn-primary">{% translate "Sign out" %}</button></form>{% endblock %}

@@ -1,0 +1,3 @@
+# Needs the MySQL client headers (default-libmysqlclient-dev on Debian/Ubuntu).
+-r base.txt
+mysqlclient==2.3.2

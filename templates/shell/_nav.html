@@ -1,0 +1,39 @@
+{% load i18n pnm %}{% with route=request.resolver_match.url_name current=request.resolver_match.kwargs.code %}
+<nav class="nav-scroll" aria-label="{% translate 'Main' %}">
+  <a class="nav-link" href="{% url 'home' %}"{% if route == "home" %} aria-current="page"{% endif %}>{% icon "home" %}{% translate "Home" %}</a>
+  {% if can|has:Perm.AGENTS_VIEW %}
+    {% if agents_state == "locked" %}
+    <button type="button" class="nav-link" hx-get="{% url 'feature-info' 'agents.core' %}" hx-target="#drawer-content">{% icon "agent" %}{% translate "Agents" %}<span class="tail">{% icon "lock" 14 %}<span class="sr-only">{% translate "Locked" %}</span></span></button>
+    {% else %}
+    <a class="nav-link" href="{% url 'agents' %}"{% if route == "agents" or route == "run" %} aria-current="page"{% endif %}>{% icon "agent" %}{% translate "Agents" %}</a>
+    {% endif %}
+  {% endif %}
+  {% if can|has:Perm.AGENTS_APPROVE and agents_state == "included" %}
+  <a class="nav-link" href="{% url 'approvals' %}"{% if route == "approvals" %} aria-current="page"{% endif %}>{% icon "approve" %}{% translate "Approvals" %}{% if pending_approvals %}<span class="tail"><span class="count">{{ pending_approvals }}</span></span>{% endif %}</a>
+  {% endif %}
+  {% if can|has:Perm.ACTIVITY %}
+  <a class="nav-link" href="{% url 'activity' %}"{% if route == "activity" %} aria-current="page"{% endif %}>{% icon "activity" %}{% translate "Activity" %}</a>
+  {% endif %}
+  <hr class="my-2 border-white/15">
+  {% for section in nav_groups %}
+  <details class="nav-group" data-group="{{ section.group.key }}"{% if section.group.key == "platform" and route in "inventory switches diagnostics components breakpoints design-studio" %} open{% endif %}{% for item in section.items %}{% if item.module.code == current %} open{% endif %}{% endfor %}>
+    <summary class="nav-link">{% icon section.group.icon %}{{ section.group.label }}<span class="turn">{% icon "chevron" 14 %}</span></summary>
+    {% if section.group.key == "platform" %}
+      {% if can|has:Perm.THEME_VIEW %}<a class="nav-link nav-sub" href="{% url 'design-studio' %}"{% if route == "design-studio" %} aria-current="page"{% endif %}>{% translate "Design system" %}</a>{% endif %}
+      <a class="nav-link nav-sub" href="{% url 'components' %}"{% if route == "components" %} aria-current="page"{% endif %}>{% translate "Components" %}</a>
+      <a class="nav-link nav-sub" href="{% url 'breakpoints' %}"{% if route == "breakpoints" %} aria-current="page"{% endif %}>{% translate "Breakpoints" %}</a>
+      <a class="nav-link nav-sub" href="{% url 'inventory' %}"{% if route == "inventory" %} aria-current="page"{% endif %}>{% translate "Feature inventory" %}</a>
+      {% if can|has:Perm.FLAGS %}<a class="nav-link nav-sub" href="{% url 'switches' %}"{% if route == "switches" %} aria-current="page"{% endif %}>{% translate "Switches" %}</a>{% endif %}
+      {% if can|has:Perm.DIAGNOSTICS %}<a class="nav-link nav-sub" href="{% url 'diagnostics' %}"{% if route == "diagnostics" %} aria-current="page"{% endif %}>{% translate "Diagnostics" %}</a>{% endif %}
+    {% endif %}
+    {% for item in section.items %}
+      {% if item.access == "included" %}
+      <a class="nav-link nav-sub" href="{% url 'module' item.module.code %}"{% if current == item.module.code and route == "module" %} aria-current="page"{% endif %}>{{ item.module.nav_label }}{% if item.module.state == "planned" %}<span class="tail">{% translate "Planned" %}</span>{% endif %}</a>
+      {% else %}
+      <button type="button" class="nav-link nav-sub" hx-get="{% url 'feature-info' item.module.feature %}" hx-target="#drawer-content">{{ item.module.nav_label }}<span class="tail">{% icon "lock" 14 %}<span class="sr-only">{% translate "Locked" %}</span></span></button>
+      {% endif %}
+    {% endfor %}
+  </details>
+  {% endfor %}
+</nav>
+{% endwith %}

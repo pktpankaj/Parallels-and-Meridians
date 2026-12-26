@@ -1,0 +1,8 @@
+{% load pnm i18n %}
+<div class="drawer-head"><div><p class="hint">{{ module.code }} · {{ module.area }}</p><h2>{{ module.name }}</h2></div><button type="button" class="btn btn-quiet btn-icon" data-do="close" aria-label="{% translate 'Close' %}">{% icon "close" %}</button></div>
+<div class="drawer-body">
+  <dl class="facts"><dt>Build state</dt><dd>{% status module.state module.state_label %}</dd><dt>Entitlement</dt><dd>{{ feature.label }} <code class="hint">{{ feature.key }}</code></dd><dt>On your plan</dt><dd>{% if feature_state == "included" %}Included{% elif feature_state == "locked" %}Locked{% else %}Separate membership{% endif %}</dd><dt>Your role</dt><dd>{% if allowed %}Allowed{% else %}Not allowed{% endif %} <code class="hint">{{ module.permission }}</code></dd></dl>
+  <section><h3>Outcome it must deliver</h3><p>{{ module.journey }}</p></section>
+  <section><h3>Focused flows</h3><p>{{ module.subscreens }}</p></section>
+  {% if allowed and feature_state == "included" %}<a class="btn" href="{% url 'module' module.code %}">Open module page</a>{% endif %}
+</div>

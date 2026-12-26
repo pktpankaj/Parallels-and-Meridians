@@ -1,0 +1,5 @@
+{% extends "shell/_message_page.html" %}{% load i18n %}
+{% block title %}{% translate "You are offline" %}{% endblock %}
+{% block heading %}{% translate "You are offline" %}{% endblock %}
+{% block text %}{% translate "Reconnect to continue. Nothing you had saved is lost." %}{% endblock %}
+{% block action %}<a class="btn btn-primary" href="/">{% translate "Try again" %}</a>{% endblock %}

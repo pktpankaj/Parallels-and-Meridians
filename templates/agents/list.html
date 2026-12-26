@@ -1,0 +1,14 @@
+{% extends "app.html" %}{% load i18n pnm %}
+{% block title %}{% translate "Agents" %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% translate "Agents" %}</h1><form method="get" class="field"><label for="status">{% translate "State" %}</label><select class="input" id="status" name="status" data-autosubmit><option value="">{% translate "Any state" %}</option>{% for value, label in statuses %}<option value="{{ value }}"{% if value == status %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></form></div>
+<div class="split">
+  <section class="panel overflow-hidden" aria-label="{% translate 'Agent work' %}">
+    {% if page.object_list %}<table class="grid-table stack"><thead><tr><th scope="col">{% translate "Outcome" %}</th><th scope="col">{% translate "Delegated by" %}</th><th scope="col">{% translate "Started" %}</th><th scope="col">{% translate "State" %}</th></tr></thead><tbody>{% for run in page %}<tr><td><a class="row-link" href="{% url 'run' run.public_id %}">{{ run.goal.label|default:run.goal_key }}</a></td><td data-label="{% translate 'Delegated by' %}">{{ run.delegated_by|default:"—" }}</td><td data-label="{% translate 'Started' %}">{{ run.created_at|date:"SHORT_DATETIME_FORMAT" }}</td><td>{% status run.status run.get_status_display %}</td></tr>{% endfor %}</tbody></table>
+    {% if status %}{% with query_string="status="|add:status %}{% include "shell/_pager.html" %}{% endwith %}{% else %}{% include "shell/_pager.html" %}{% endif %}
+    {% elif status %}<p class="empty">{% translate "No agent work has this state." %}</p>
+    {% else %}<div class="empty grid gap-3 justify-items-start"><p>{% translate "No agent has worked here yet." %}</p>{% if can|has:Perm.AGENTS_DELEGATE %}<button type="button" class="btn btn-primary" hx-get="{% url 'delegate' %}" hx-target="#drawer-content">{% translate "Delegate an outcome" %}</button>{% endif %}</div>{% endif %}
+  </section>
+  <section class="panel" aria-labelledby="h-registry"><div class="panel-head"><h2 id="h-registry">{% translate "Your agents" %}</h2></div><ul class="rows">{% for agent in agents %}<li>{% icon "agent" 20 %}<span><strong class="font-semibold">{{ agent.name }}</strong><br><span class="hint">{{ agent.purpose }}</span></span></li>{% endfor %}</ul><p class="hint panel-body border-t border-line">{% translate "These agents follow fixed rules. No AI model is connected, and no data leaves this platform." %}</p></section>
+</div>
+{% endblock %}

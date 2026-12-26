@@ -1,0 +1,1354 @@
+#
+msgid ""
+msgstr ""
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: templates/shell/_pager.html
+msgid "%(first)s–%(last)s of %(total)s"
+msgstr "%(first)s–%(last)s de %(total)s"
+
+#: apps/core/actions.py
+msgid "%(ok)d healthy, %(warned)d warnings, %(failed)d failed."
+msgstr "%(ok)d correctos, %(warned)d avisos, %(failed)d con fallo."
+
+#: apps/agents/runtime.py
+msgid "A person rejected the change."
+msgstr "Una persona rechazó el cambio."
+
+#: apps/agents/runtime.py
+msgid "A person stopped this run."
+msgstr "Una persona detuvo esta ejecución."
+
+#: apps/core/actions.py
+msgid "A recorded check of the database, cache and task queue."
+msgstr "Una comprobación registrada de la base de datos, la caché y la cola de tareas."
+
+#: apps/agents/runtime.py
+msgid "A request key of up to 64 characters is required."
+msgstr "Se requiere una clave de solicitud de hasta 64 caracteres."
+
+#: apps/access/catalogue.py
+msgid "A separate individual membership for profiles, groups and events."
+msgstr "Una membresía individual aparte para perfiles, grupos y eventos."
+
+#: apps/shell/catalogue.json
+msgid "AI Agents"
+msgstr "Agentes de IA"
+
+#: apps/access/catalogue.py
+msgid "AI agents"
+msgstr "Agentes de IA"
+
+#: apps/shell/catalogue.json
+msgid "Access"
+msgstr "Acceso"
+
+#: templates/app.html
+msgid "Account and organization"
+msgstr "Cuenta y organización"
+
+#: templates/shell/_nav.html
+msgid "Activity"
+msgstr "Actividad"
+
+#: templates/agents/_plan.html
+msgid "Acts for"
+msgstr "Actúa en nombre de"
+
+#: apps/access/catalogue.py
+msgid "Administrator"
+msgstr "Administrador"
+
+#: templates/agents/_run.html
+msgid "After"
+msgstr "Después"
+
+#: templates/agents/_plan.html
+msgid "Agent"
+msgstr "Agente"
+
+#: apps/core/flags.py
+msgid "Agent execution"
+msgstr "Ejecución de agentes"
+
+#: apps/agents/runtime.py
+msgid "Agent execution is switched off for this organization."
+msgstr "La ejecución de agentes está desactivada en esta organización."
+
+#: templates/agents/list.html
+msgid "Agent work"
+msgstr "Trabajo de los agentes"
+
+#: templates/agents/list.html
+msgid "Agents"
+msgstr "Agentes"
+
+#: apps/design/actions.py
+msgid "All contrast checks pass."
+msgstr "Se superan todas las comprobaciones de contraste."
+
+#: templates/agents/_run.html
+msgid "An owner or administrator needs to approve this."
+msgstr "Un propietario o administrador debe aprobar este paso."
+
+#: apps/shell/catalogue.json
+msgid "Analytics"
+msgstr "Analítica"
+
+#: apps/access/catalogue.py
+msgid "Analytics and optimization"
+msgstr "Analítica y optimización"
+
+#: templates/agents/list.html
+msgid "Any state"
+msgstr "Cualquier estado"
+
+#: templates/shell/activity.html
+msgid "Anyone"
+msgstr "Cualquiera"
+
+#: templates/app.html
+msgid "Appearance"
+msgstr "Apariencia"
+
+#: apps/shell/templatetags/pnm.py
+msgid "Approval requested"
+msgstr "Aprobación solicitada"
+
+#: templates/agents/approvals.html
+msgid "Approvals"
+msgstr "Aprobaciones"
+
+#: templates/agents/_run.html
+msgid "Approve"
+msgstr "Aprobar"
+
+#: apps/agents/models.py
+msgid "Approved"
+msgstr "Aprobado"
+
+#: templates/agents/_run.html
+msgid "Approved by %(name)s"
+msgstr "Aprobado por %(name)s"
+
+#: apps/shell/views.py
+msgid "Approved."
+msgstr "Aprobado."
+
+#: apps/shell/catalogue.json
+msgid "Assets"
+msgstr "Activos"
+
+#: templates/agents/_run.html
+msgid "Authority"
+msgstr "Autoridad"
+
+#: apps/access/catalogue.py
+msgid "Automate follow-ups, forms and approvals."
+msgstr "Automatice seguimientos, formularios y aprobaciones."
+
+#: apps/access/catalogue.py
+msgid "Automation"
+msgstr "Automatización"
+
+#: apps/shell/catalogue.py
+msgid "Available"
+msgstr "Disponible"
+
+#: templates/shell/_locked_body.html
+msgid "Available from"
+msgstr "Disponible desde"
+
+#: apps/agents/models.py
+msgid "Awaiting approval"
+msgstr "Pendiente de aprobación"
+
+#: templates/agents/_delegate.html
+msgid "Back"
+msgstr "Atrás"
+
+#: apps/shell/catalogue.json
+msgid "Benefits"
+msgstr "Beneficios"
+
+#: apps/design/actions.py
+msgid "Brand Steward"
+msgstr "Guardián de marca"
+
+#: templates/shell/design_studio.html
+msgid "Brand colour"
+msgstr "Color de marca"
+
+#: apps/shell/views.py
+msgid "Breakpoint preview"
+msgstr "Vista previa por tamaño"
+
+#: templates/shell/_nav.html
+msgid "Breakpoints"
+msgstr "Tamaños de pantalla"
+
+#: apps/shell/catalogue.json
+msgid "CRM"
+msgstr "CRM"
+
+#: apps/agents/models.py
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#: apps/core/actions.py
+msgid "Change an operational switch"
+msgstr "Cambiar un interruptor operativo"
+
+#: apps/shell/templatetags/pnm.py
+msgid "Change approved"
+msgstr "Cambio aprobado"
+
+#: apps/shell/templatetags/pnm.py
+msgid "Change rejected"
+msgstr "Cambio rechazado"
+
+#: templates/shell/switches.html
+msgid "Changes apply to your organization at once and are recorded in Activity."
+msgstr "Los cambios se aplican de inmediato a su organización y quedan registrados en Actividad."
+
+#: templates/shell/_contrast_table.html
+msgid "Check"
+msgstr "Comprobación"
+
+#: apps/design/actions.py
+msgid "Check colour contrast"
+msgstr "Comprobar el contraste de color"
+
+#: apps/core/actions.py
+msgid "Check platform health"
+msgstr "Comprobar el estado de la plataforma"
+
+#: apps/core/actions.py
+msgid "Checks the services this workspace depends on. It cannot change anything."
+msgstr "Comprueba los servicios de los que depende este espacio. No puede cambiar nada."
+
+#: apps/shell/views.py
+msgid "Choose a step to decide."
+msgstr "Elija el paso que quiere decidir."
+
+#: templates/agents/_delegate.html
+msgid "Close"
+msgstr "Cerrar"
+
+#: templates/app.html
+msgid "Collapse navigation"
+msgstr "Contraer la navegación"
+
+#: templates/agents/_delegate.html
+msgid "Colour picker"
+msgstr "Selector de color"
+
+#: apps/design/models.py
+msgid "Comfortable"
+msgstr "Cómoda"
+
+#: apps/shell/catalogue.py
+msgid "Commercial"
+msgstr "Comercial"
+
+#: apps/design/models.py
+msgid "Compact"
+msgstr "Compacta"
+
+#: apps/access/catalogue.py
+msgid "Compare scenarios and trace every metric to its records."
+msgstr "Compare escenarios y vincule cada métrica con sus registros."
+
+#: apps/agents/models.py
+msgid "Completed"
+msgstr "Completado"
+
+#: apps/shell/views.py
+msgid "Component showcase"
+msgstr "Galería de componentes"
+
+#: templates/shell/_nav.html
+msgid "Components"
+msgstr "Componentes"
+
+#: apps/access/catalogue.py
+msgid "Connect the tools you already use, with scoped access."
+msgstr "Conecte las herramientas que ya usa, con acceso limitado."
+
+#: apps/shell/catalogue.json
+msgid "Contracts"
+msgstr "Contratos"
+
+#: apps/access/catalogue.py
+msgid "Control project margins, suppliers and purchase approvals."
+msgstr "Controle márgenes de proyectos, proveedores y aprobaciones de compra."
+
+#: apps/design/actions.py
+msgid "Create a draft theme"
+msgstr "Crear un borrador de tema"
+
+#: templates/agents/_plan.html
+msgid "Creates a draft, nothing goes live"
+msgstr "Crea un borrador, no se publica nada"
+
+#: apps/access/catalogue.py
+msgid "Customer portal"
+msgstr "Portal del cliente"
+
+#: apps/shell/catalogue.py
+msgid "Customers & Automation"
+msgstr "Clientes y automatización"
+
+#: templates/app.html
+msgid "Dark"
+msgstr "Oscuro"
+
+#: templates/shell/_contrast.html
+msgid "Dark sample"
+msgstr "Muestra oscura"
+
+#: templates/app.html
+msgid "Delegate"
+msgstr "Delegar"
+
+#: templates/agents/_delegate.html
+msgid "Delegate an outcome"
+msgstr "Delegar un resultado"
+
+#: templates/shell/home.html
+msgid "Delegate outcomes to agents that ask before they act."
+msgstr "Delegue resultados en agentes que preguntan antes de actuar."
+
+#: templates/shell/design_studio.html
+msgid "Delegate this"
+msgstr "Delegar esto"
+
+#: templates/agents/list.html
+msgid "Delegated by"
+msgstr "Delegado por"
+
+#: templates/shell/design_studio.html
+msgid "Density"
+msgstr "Densidad"
+
+#: templates/shell/_nav.html
+msgid "Design system"
+msgstr "Sistema de diseño"
+
+#: templates/shell/design_studio.html
+msgid "Design system studio"
+msgstr "Estudio del sistema de diseño"
+
+#: templates/app.html
+msgid "Details"
+msgstr "Detalles"
+
+#: apps/shell/views.py
+msgid "Developer diagnostics"
+msgstr "Diagnóstico para desarrolladores"
+
+#: templates/shell/_nav.html
+msgid "Diagnostics"
+msgstr "Diagnóstico"
+
+#: templates/base.html
+msgid "Dismiss"
+msgstr "Descartar"
+
+#: apps/shell/catalogue.json
+msgid "Dispatch"
+msgstr "Despacho"
+
+#: apps/agents/models.py
+msgid "Done"
+msgstr "Hecho"
+
+#: templates/shell/activity.html
+msgid "Done by"
+msgstr "Hecho por"
+
+#: templates/shell/design_studio.html
+msgid "Draft"
+msgstr "Borrador"
+
+#: apps/design/actions.py
+msgid "Draft v%(number)d created with accent %(accent)s."
+msgstr "Borrador v%(number)d creado con el color %(accent)s."
+
+#: templates/agents/_run.html
+msgid "Earlier steps stay in place."
+msgstr "Los pasos anteriores se conservan."
+
+#: apps/shell/templatetags/pnm.py
+msgid "Earlier theme restored"
+msgstr "Tema anterior restaurado"
+
+#: templates/registration/login.html
+msgid "Email"
+msgstr "Correo electrónico"
+
+#: apps/shell/catalogue.json
+msgid "Employee portal"
+msgstr "Portal del empleado"
+
+#: config/settings/base.py
+msgid "English"
+msgstr "Inglés"
+
+#: templates/app.html
+msgid "Exit preview"
+msgstr "Salir de la vista previa"
+
+#: templates/app.html
+msgid "Expand navigation"
+msgstr "Expandir la navegación"
+
+#: templates/agents/_plan.html
+msgid "External cost"
+msgstr "Coste externo"
+
+#: templates/shell/_contrast_table.html
+msgid "Fail"
+msgstr "No cumple"
+
+#: apps/agents/models.py
+msgid "Failed"
+msgstr "Con fallo"
+
+#: apps/design/actions.py
+msgid "Failed contrast checks: %(count)d. Suggested accent: %(accent)s."
+msgstr "Comprobaciones de contraste con fallo: %(count)d. Color sugerido: %(accent)s."
+
+#: apps/shell/templatetags/pnm.py
+msgid "Failed step retried"
+msgstr "Paso con fallo reintentado"
+
+#: templates/shell/_nav.html
+msgid "Feature inventory"
+msgstr "Inventario de funciones"
+
+#: apps/access/catalogue.py
+msgid "Field operations"
+msgstr "Operaciones de campo"
+
+#: apps/shell/catalogue.json
+msgid "Field service"
+msgstr "Servicio de campo"
+
+#: apps/shell/catalogue.json
+msgid "Finance"
+msgstr "Finanzas"
+
+#: templates/app.html
+msgid "Find a screen or an outcome"
+msgstr "Buscar una pantalla o un resultado"
+
+#: apps/shell/catalogue.py
+msgid "Foundation"
+msgstr "Base"
+
+#: config/settings/base.py
+msgid "French"
+msgstr "Francés"
+
+#: config/settings/base.py
+msgid "German"
+msgstr "Alemán"
+
+#: apps/shell/views.py
+msgid "Give the view a name."
+msgstr "Ponga un nombre a la vista."
+
+#: templates/shell/_command.html
+msgid "Go to"
+msgstr "Ir a"
+
+#: templates/shell/_message_page.html
+msgid "Go to Home"
+msgstr "Ir al inicio"
+
+#: apps/shell/catalogue.json
+msgid "Groups"
+msgstr "Grupos"
+
+#: apps/shell/catalogue.json
+msgid "HR"
+msgstr "RR. HH."
+
+#: templates/shell/home.html
+msgid "Hello, %(name)s"
+msgstr "Hola, %(name)s"
+
+#: apps/access/catalogue.py
+msgid "Hire, onboard, schedule and track time in one connected flow."
+msgstr "Contrate, incorpore, planifique y registre el tiempo en un solo flujo."
+
+#: templates/app.html
+msgid "Home"
+msgstr "Inicio"
+
+#: apps/access/catalogue.py
+msgid "Integrations"
+msgstr "Integraciones"
+
+#: apps/shell/catalogue.py
+msgid "Intelligence & Agents"
+msgstr "Inteligencia y agentes"
+
+#: templates/shell/home.html
+msgid "Inventory"
+msgstr "Inventario"
+
+#: config/settings/base.py
+msgid "Italian"
+msgstr "Italiano"
+
+#: apps/core/flags.py
+msgid "Kill switch. Turning it off stops every agent run before its next step."
+msgstr "Parada de emergencia. Al desactivarla, cada ejecución se detiene antes del siguiente paso."
+
+#: apps/access/catalogue.py
+msgid "Know what you have and where it is."
+msgstr "Sepa qué tiene y dónde está."
+
+#: templates/shell/_language.html
+msgid "Language"
+msgstr "Idioma"
+
+#: apps/shell/catalogue.json
+msgid "Launch"
+msgstr "Lanzamiento"
+
+#: apps/shell/catalogue.json
+msgid "Learning"
+msgstr "Aprendizaje"
+
+#: apps/access/catalogue.py
+msgid "Let customers help themselves."
+msgstr "Permita que los clientes se atiendan solos."
+
+#: apps/shell/catalogue.json
+msgid "Lifecycle"
+msgstr "Ciclo de vida"
+
+#: templates/app.html
+msgid "Light"
+msgstr "Claro"
+
+#: templates/shell/_contrast.html
+msgid "Light sample"
+msgstr "Muestra clara"
+
+#: templates/shell/design_studio.html
+msgid "Live"
+msgstr "Activo"
+
+#: apps/shell/catalogue.json
+msgid "Localization"
+msgstr "Localización"
+
+#: templates/shell/_nav.html
+msgid "Locked"
+msgstr "Bloqueado"
+
+#: templates/shell/_nav.html
+msgid "Main"
+msgstr "Principal"
+
+#: apps/shell/catalogue.json
+msgid "Maintenance"
+msgstr "Mantenimiento"
+
+#: apps/access/catalogue.py
+msgid "Manager"
+msgstr "Gerente"
+
+#: apps/access/catalogue.py
+msgid "Member"
+msgstr "Miembro"
+
+#: apps/shell/catalogue.json
+msgid "Membership"
+msgstr "Membresía"
+
+#: templates/app.html
+msgid "Menu"
+msgstr "Menú"
+
+#: apps/access/catalogue.py
+msgid "Move from lead to quote to paid invoice."
+msgstr "Pase del contacto al presupuesto y a la factura pagada."
+
+#: templates/app.html
+msgid "My role"
+msgstr "Mi rol"
+
+#: templates/app.html
+msgid "Navigation"
+msgstr "Navegación"
+
+#: templates/shell/_contrast_table.html
+msgid "Needed"
+msgstr "Necesario"
+
+#: templates/shell/design_studio.html
+msgid "New draft"
+msgstr "Nuevo borrador"
+
+#: templates/shell/_pager.html
+msgid "Next"
+msgstr "Siguiente"
+
+#: templates/shell/no_organization.html
+msgid "No active organization"
+msgstr "Ninguna organización activa"
+
+#: templates/agents/list.html
+msgid "No agent has worked here yet."
+msgstr "Ningún agente ha trabajado aquí todavía."
+
+#: templates/agents/list.html
+msgid "No agent work has this state."
+msgstr "Ningún trabajo de agente tiene este estado."
+
+#: templates/agents/_delegate.html
+msgid "No outcome is available for your role."
+msgstr "No hay resultados disponibles para su rol."
+
+#: templates/shell/design_studio.html
+msgid "No versions yet. The standard brand theme is in use."
+msgstr "Aún no hay versiones. Se usa el tema estándar de la marca."
+
+#: templates/agents/_plan.html
+msgid "None"
+msgstr "Ninguno"
+
+#: apps/agents/models.py
+msgid "Not run"
+msgstr "No ejecutado"
+
+#: templates/agents/_run.html
+msgid "Note (optional)"
+msgstr "Nota (opcional)"
+
+#: templates/shell/_command.html
+msgid "Nothing matches. Try a module name, such as inventory."
+msgstr "Sin coincidencias. Pruebe con un módulo, como inventario."
+
+#: templates/agents/approvals.html
+msgid "Nothing needs your decision."
+msgstr "Nada requiere su decisión."
+
+#: templates/shell/_events.html
+msgid "Nothing recorded yet."
+msgstr "Aún no hay nada registrado."
+
+#: templates/agents/_run.html
+msgid "Now"
+msgstr "Ahora"
+
+#: templates/shell/switches.html
+msgid "Off"
+msgstr "Desactivado"
+
+#: templates/shell/switches.html
+msgid "On"
+msgstr "Activado"
+
+#: apps/access/catalogue.py
+msgid "One trusted record for every employee."
+msgstr "Un registro fiable para cada empleado."
+
+#: templates/shell/_locked_body.html
+msgid ""
+"Online upgrades are not open yet. The owner of your organization can ask the platform team to "
+"change the plan."
+msgstr ""
+"La mejora en línea aún no está disponible. El propietario de su organización puede pedir el cambio"
+" de plan al equipo de la plataforma."
+
+#: apps/agents/runtime.py
+msgid "Only a failed step can be retried."
+msgstr "Solo se puede reintentar un paso con fallo."
+
+#: apps/design/services.py
+msgid "Only a version that was live before can be restored."
+msgstr "Solo se puede restaurar una versión que ya estuvo activa."
+
+#: templates/app.html
+msgid "Open navigation"
+msgstr "Abrir la navegación"
+
+#: templates/agents/_run.html
+msgid "Open the result"
+msgstr "Abrir el resultado"
+
+#: apps/shell/templatetags/pnm.py
+msgid "Operational switch changed"
+msgstr "Interruptor operativo cambiado"
+
+#: templates/shell/switches.html
+msgid "Operational switches"
+msgstr "Interruptores operativos"
+
+#: apps/shell/catalogue.py
+msgid "Operations"
+msgstr "Operaciones"
+
+#: apps/shell/catalogue.json
+msgid "Ops"
+msgstr "Operación técnica"
+
+#: apps/shell/catalogue.json
+msgid "Optimization"
+msgstr "Optimización"
+
+#: templates/agents/_plan.html
+msgid "Organization"
+msgstr "Organización"
+
+#: apps/core/flags.py
+msgid "Organization theme"
+msgstr "Tema de la organización"
+
+#: templates/app.html
+msgid "Our plan"
+msgstr "Nuestro plan"
+
+#: templates/agents/list.html
+msgid "Outcome"
+msgstr "Resultado"
+
+#: templates/shell/module.html
+msgid "Outcome it must deliver"
+msgstr "Resultado que debe lograr"
+
+#: templates/shell/_command.html
+msgid "Outcomes to delegate"
+msgstr "Resultados para delegar"
+
+#: templates/shell/home.html
+msgid "Outcomes you can delegate"
+msgstr "Resultados que puede delegar"
+
+#: apps/access/catalogue.py
+msgid "Owner"
+msgstr "Propietario"
+
+#: templates/404.html
+msgid "Page not found"
+msgstr "Página no encontrada"
+
+#: templates/shell/_pager.html
+msgid "Pages"
+msgstr "Páginas"
+
+#: apps/agents/models.py
+msgid "Partly completed"
+msgstr "Completado en parte"
+
+#: templates/shell/module.html
+msgid "Parts of this module work today. The rest is planned."
+msgstr "Algunas partes de este módulo ya funcionan. El resto está previsto."
+
+#: templates/shell/_contrast_table.html
+msgid "Pass"
+msgstr "Cumple"
+
+#: templates/registration/login.html
+msgid "Password"
+msgstr "Contraseña"
+
+#: apps/shell/catalogue.py
+msgid "People"
+msgstr "Personas"
+
+#: apps/access/catalogue.py
+msgid "People records"
+msgstr "Registros de personal"
+
+#: apps/shell/catalogue.json
+msgid "Permissions"
+msgstr "Permisos"
+
+#: apps/core/models.py
+msgid "Person"
+msgstr "Persona"
+
+#: templates/app.html
+msgid "Plan to preview"
+msgstr "Plan para la vista previa"
+
+#: apps/access/catalogue.py
+msgid "Plan, dispatch and prove work in the field."
+msgstr "Planifique, asigne y acredite el trabajo de campo."
+
+#: templates/shell/_nav.html
+msgid "Planned"
+msgstr "Previsto"
+
+#: apps/access/catalogue.py
+msgid "Platform"
+msgstr "Plataforma"
+
+#: apps/core/actions.py
+msgid "Platform Sentinel"
+msgstr "Centinela de la plataforma"
+
+#: templates/shell/home.html
+msgid "Platform modules"
+msgstr "Módulos de la plataforma"
+
+#: templates/shell/_locked_body.html
+msgid ""
+"PnM Talent is a separate individual membership. No workspace plan includes it, and it is not open "
+"yet."
+msgstr ""
+"PnM Talent es una membresía individual aparte. Ningún plan la incluye y aún no está abierta."
+
+#: apps/access/catalogue.py
+msgid "PnM Talent membership"
+msgstr "Membresía PnM Talent"
+
+#: apps/shell/catalogue.json
+msgid "Portal"
+msgstr "Portal"
+
+#: templates/app.html
+msgid "Preview"
+msgstr "Vista previa"
+
+#: templates/app.html
+msgid "Preview with less access"
+msgstr "Vista previa con menos acceso"
+
+#: templates/app.html
+msgid "Previewing as %(role)s on %(plan)s. Your real access is unchanged."
+msgstr "Vista previa como %(role)s con %(plan)s. Su acceso real no cambia."
+
+#: templates/shell/_pager.html
+msgid "Previous"
+msgstr "Anterior"
+
+#: templates/shell/_contrast.html
+msgid "Primary action"
+msgstr "Acción principal"
+
+#: apps/shell/catalogue.json
+msgid "Profiles"
+msgstr "Perfiles"
+
+#: apps/shell/catalogue.json
+msgid "Projects"
+msgstr "Proyectos"
+
+#: apps/access/catalogue.py
+msgid "Projects and purchasing"
+msgstr "Proyectos y compras"
+
+#: templates/agents/_plan.html
+msgid "Proposed plan"
+msgstr "Plan propuesto"
+
+#: apps/shell/catalogue.json
+msgid "Public"
+msgstr "Público"
+
+#: templates/shell/design_studio.html
+msgid "Publish"
+msgstr "Publicar"
+
+#: apps/design/actions.py
+msgid "Publish the theme to everyone"
+msgstr "Publicar el tema para todos"
+
+#: apps/shell/catalogue.json
+msgid "Purchasing"
+msgstr "Compras"
+
+#: apps/shell/catalogue.json
+msgid "Quality"
+msgstr "Calidad"
+
+#: apps/agents/models.py
+msgid "Queued"
+msgstr "En cola"
+
+#: templates/app.html
+msgid "Quick actions"
+msgstr "Acciones rápidas"
+
+#: apps/shell/catalogue.json
+msgid "Quotes"
+msgstr "Presupuestos"
+
+#: templates/shell/_contrast_table.html
+msgid "Ratio"
+msgstr "Relación"
+
+#: templates/agents/_plan.html
+msgid "Reads only"
+msgstr "Solo lectura"
+
+#: templates/shell/home.html
+msgid "Recent agent work"
+msgstr "Trabajo reciente de los agentes"
+
+#: templates/shell/offline.html
+msgid "Reconnect to continue. Nothing you had saved is lost."
+msgstr "Vuelva a conectarse para continuar. No se ha perdido nada de lo guardado."
+
+#: apps/shell/catalogue.json
+msgid "Recruitment"
+msgstr "Contratación"
+
+#: apps/design/actions.py
+msgid "Refresh our brand colour"
+msgstr "Renovar nuestro color de marca"
+
+#: templates/agents/_run.html
+msgid "Reject"
+msgstr "Rechazar"
+
+#: apps/agents/models.py
+msgid "Rejected"
+msgstr "Rechazado"
+
+#: templates/agents/_run.html
+msgid "Rejected by %(name)s"
+msgstr "Rechazado por %(name)s"
+
+#: apps/shell/views.py
+msgid "Rejected. Nothing was published."
+msgstr "Rechazado. No se publicó nada."
+
+#: templates/shell/design_studio.html
+msgid "Restore"
+msgstr "Restaurar"
+
+#: apps/design/actions.py
+msgid "Restore an earlier theme"
+msgstr "Restaurar un tema anterior"
+
+#: templates/shell/_contrast_table.html
+msgid "Result"
+msgstr "Resultado"
+
+#: templates/agents/_run.html
+msgid "Retry failed step"
+msgstr "Reintentar el paso con fallo"
+
+#: apps/shell/views.py
+msgid "Retrying the failed step."
+msgstr "Reintentando el paso con fallo."
+
+#: templates/agents/approvals.html
+msgid "Review"
+msgstr "Revisar"
+
+#: apps/core/actions.py
+msgid "Review platform health"
+msgstr "Revisar el estado de la plataforma"
+
+#: templates/agents/_run.html
+msgid "Run log"
+msgstr "Registro de ejecución"
+
+#: apps/shell/views.py
+msgid "Run stopped."
+msgstr "Ejecución detenida."
+
+#: apps/agents/models.py
+msgid "Running"
+msgstr "En curso"
+
+#: apps/access/catalogue.py
+msgid "Sales and invoicing"
+msgstr "Ventas y facturación"
+
+#: templates/shell/design_studio.html
+msgid "Save draft"
+msgstr "Guardar borrador"
+
+#: apps/shell/catalogue.json
+msgid "Scheduling"
+msgstr "Planificación"
+
+#: templates/shell/module.html
+msgid "Screens"
+msgstr "Pantallas"
+
+#: templates/app.html
+msgid "Search or run a command"
+msgstr "Buscar o ejecutar un comando"
+
+#: templates/shell/home.html
+msgid "See all"
+msgstr "Ver todo"
+
+#: templates/agents/_delegate.html
+msgid "See the plan"
+msgstr "Ver el plan"
+
+#: templates/shell/home.html
+msgid "See what it takes"
+msgstr "Ver qué se necesita"
+
+#: templates/shell/_contrast.html
+msgid "Selected"
+msgstr "Seleccionado"
+
+#: apps/shell/catalogue.json
+msgid "Services"
+msgstr "Servicios"
+
+#: templates/shell/design_studio.html
+msgid "Set your organization's colour and density. Nothing changes for anyone until you publish."
+msgstr ""
+"Defina el color y la densidad de su organización. Nada cambia para nadie hasta que publique."
+
+#: apps/shell/catalogue.py
+msgid "Settings & Platform"
+msgstr "Ajustes y plataforma"
+
+#: templates/agents/_run.html
+msgid "Show evidence"
+msgstr "Mostrar la evidencia"
+
+#: apps/core/flags.py
+msgid "Show the published organization theme. Off means the standard brand theme."
+msgstr "Mostrar el tema publicado de la organización. Desactivado, se usa el tema estándar."
+
+#: templates/registration/login.html
+msgid "Sign in"
+msgstr "Iniciar sesión"
+
+#: templates/app.html
+msgid "Sign out"
+msgstr "Cerrar sesión"
+
+#: templates/app.html
+msgid "Skip to content"
+msgstr "Ir al contenido"
+
+#: apps/agents/runtime.py
+msgid "Something went wrong in this step."
+msgstr "Algo salió mal en este paso."
+
+#: config/settings/base.py
+msgid "Spanish"
+msgstr "Español"
+
+#: templates/agents/_plan.html
+msgid "Start"
+msgstr "Iniciar"
+
+#: templates/agents/list.html
+msgid "Started"
+msgstr "Iniciado"
+
+#: templates/agents/list.html
+msgid "State"
+msgstr "Estado"
+
+#: apps/shell/templatetags/pnm.py
+msgid "Step completed"
+msgstr "Paso completado"
+
+#: templates/agents/_run.html
+msgid "Steps"
+msgstr "Pasos"
+
+#: templates/agents/_run.html
+msgid "Stop this run"
+msgstr "Detener esta ejecución"
+
+#: apps/shell/catalogue.json
+msgid "Subscription"
+msgstr "Suscripción"
+
+#: templates/app.html
+msgid "Switch"
+msgstr "Cambiar"
+
+#: apps/shell/views.py
+msgid "Switch updated."
+msgstr "Interruptor actualizado."
+
+#: templates/shell/_nav.html
+msgid "Switches"
+msgstr "Interruptores"
+
+#: templates/app.html
+msgid "System"
+msgstr "Sistema"
+
+#: apps/shell/catalogue.json
+msgid "Technician"
+msgstr "Técnico"
+
+#: templates/base.html
+msgid "That did not work. Try again."
+msgstr "No ha funcionado. Inténtelo de nuevo."
+
+#: apps/agents/runtime.py
+msgid "That goal does not exist."
+msgstr "Ese objetivo no existe."
+
+#: apps/design/services.py
+msgid "That theme version does not exist."
+msgstr "Esa versión del tema no existe."
+
+#: templates/404.html
+msgid "The address may be wrong, or the record may belong to another organization."
+msgstr "La dirección puede ser incorrecta o el registro puede pertenecer a otra organización."
+
+#: apps/design/services.py
+msgid "The live theme changed after this draft was made. Draft it again."
+msgstr "El tema activo cambió después de crear este borrador. Créelo de nuevo."
+
+#: templates/shell/_contrast.html
+msgid "The nearest colour that passes is %(suggested)s."
+msgstr "El color válido más cercano es %(suggested)s."
+
+#: templates/shell/design_studio.html
+msgid "The organization theme is switched off, so everyone sees the standard brand theme."
+msgstr "El tema de la organización está desactivado, así que todos ven el tema estándar."
+
+#: apps/agents/runtime.py
+msgid "The person who approved this step no longer has access."
+msgstr "La persona que aprobó este paso ya no tiene acceso."
+
+#: apps/agents/runtime.py
+msgid "The person who delegated this work no longer has access."
+msgstr "La persona que delegó este trabajo ya no tiene acceso."
+
+#: apps/agents/runtime.py
+msgid "The plan uses a tool this agent is not allowed to use."
+msgstr "El plan usa una herramienta que este agente no puede utilizar."
+
+#: apps/access/catalogue.py
+msgid "The shared workspace for every team."
+msgstr "El espacio de trabajo compartido de todos los equipos."
+
+#: apps/shell/templatetags/pnm.py
+msgid "Theme draft created"
+msgstr "Borrador de tema creado"
+
+#: apps/shell/templatetags/pnm.py
+msgid "Theme published"
+msgstr "Tema publicado"
+
+#: apps/design/actions.py
+msgid "Theme v%(number)d is live again."
+msgstr "El tema v%(number)d vuelve a estar activo."
+
+#: apps/design/actions.py
+msgid "Theme v%(number)d is live."
+msgstr "El tema v%(number)d está activo."
+
+#: templates/agents/list.html
+msgid "These agents follow fixed rules. No AI model is connected, and no data leaves this platform."
+msgstr ""
+"Estos agentes siguen reglas fijas. No hay ningún modelo de IA conectado y ningún dato sale de la "
+"plataforma."
+
+#: apps/design/services.py
+msgid "This accent fails the contrast check, so it cannot go live."
+msgstr "Este color no supera el contraste, por lo que no puede publicarse."
+
+#: apps/agents/runtime.py
+msgid "This approval was already decided."
+msgstr "Esta aprobación ya se decidió."
+
+#: templates/shell/_contrast.html
+msgid "This colour is too weak on some backgrounds, so it cannot go live."
+msgstr "Este color es demasiado débil sobre algunos fondos y no puede publicarse."
+
+#: templates/shell/_contrast.html
+msgid "This colour works. Every contrast check passes."
+msgstr "Este color funciona. Se superan todas las comprobaciones de contraste."
+
+#: templates/shell/module.html
+msgid "This module is planned and not built yet. The list below shows its intended screens."
+msgstr "Este módulo está previsto y aún no se ha creado. La lista muestra las pantallas previstas."
+
+#: apps/agents/runtime.py
+msgid "This request key was already used for different work."
+msgstr "Esta clave de solicitud ya se usó para otro trabajo."
+
+#: apps/agents/runtime.py
+msgid "This run has already finished."
+msgstr "Esta ejecución ya ha terminado."
+
+#: apps/design/services.py
+msgid "This version was live before. Use restore instead."
+msgstr "Esta versión ya estuvo activa. Use Restaurar."
+
+#: apps/shell/views.py
+msgid "This view has too many filters to save."
+msgstr "Esta vista tiene demasiados filtros para guardarla."
+
+#: apps/shell/catalogue.json
+msgid "Time"
+msgstr "Tiempo"
+
+#: apps/identity/forms.py
+msgid "Too many attempts. Wait 15 minutes, then try again."
+msgstr "Demasiados intentos. Espere 15 minutos y vuelva a intentarlo."
+
+#: templates/shell/offline.html
+msgid "Try again"
+msgstr "Reintentar"
+
+#: templates/shell/switches.html
+msgid "Turn off"
+msgstr "Desactivar"
+
+#: templates/shell/switches.html
+msgid "Turn on"
+msgstr "Activar"
+
+#: apps/design/actions.py
+msgid "Turns a brand colour into an accessible theme for the whole organization."
+msgstr "Convierte un color de marca en un tema accesible para toda la organización."
+
+#: templates/shell/_contrast.html
+msgid "Use %(suggested)s"
+msgstr "Usar %(suggested)s"
+
+#: templates/shell/design_studio.html
+msgid "Versions"
+msgstr "Versiones"
+
+#: apps/shell/views.py
+msgid "View deleted."
+msgstr "Vista eliminada."
+
+#: apps/shell/views.py
+msgid "View saved."
+msgstr "Vista guardada."
+
+#: apps/access/catalogue.py
+msgid "Viewer"
+msgstr "Lector"
+
+#: templates/agents/approvals.html
+msgid "Waiting for approval"
+msgstr "Pendientes de aprobación"
+
+#: templates/agents/_plan.html
+msgid "Waits for approval"
+msgstr "Espera aprobación"
+
+#: templates/agents/_run.html
+msgid "What changes"
+msgstr "Qué cambia"
+
+#: apps/shell/templatetags/pnm.py
+msgid "Work completed"
+msgstr "Trabajo completado"
+
+#: apps/shell/templatetags/pnm.py
+msgid "Work delegated"
+msgstr "Trabajo delegado"
+
+#: apps/shell/templatetags/pnm.py
+msgid "Work stopped by a person"
+msgstr "Trabajo detenido por una persona"
+
+#: apps/shell/templatetags/pnm.py
+msgid "Work stopped by a problem"
+msgstr "Trabajo detenido por un problema"
+
+#: apps/access/catalogue.py
+msgid "Workforce operations"
+msgstr "Operaciones de personal"
+
+#: templates/app.html
+msgid "Workspace"
+msgstr "Espacio de trabajo"
+
+#: templates/app.html
+msgid "Workspace shortcuts"
+msgstr "Accesos directos del espacio"
+
+#: apps/shell/views.py
+msgid "You already have a view with that name."
+msgstr "Ya tiene una vista con ese nombre."
+
+#: templates/base.html
+msgid "You appear to be offline. Nothing was sent."
+msgstr "Parece que no tiene conexión. No se envió nada."
+
+#: templates/shell/offline.html
+msgid "You are offline"
+msgstr "Está sin conexión"
+
+#: templates/app.html
+msgid "You are offline. What you see may be out of date, and changes cannot be saved."
+msgstr "Está sin conexión. Lo que ve puede estar desactualizado y no se pueden guardar cambios."
+
+#: templates/403.html
+msgid "You do not have access to this"
+msgstr "No tiene acceso a esta página"
+
+#: templates/registration/login.html
+msgid "Your People. Your Work. One Platform."
+msgstr "Your People. Your Work. One Platform."
+
+#: templates/shell/no_organization.html
+msgid "Your account is not an active member of any organization. Ask an administrator to add you."
+msgstr ""
+"Su cuenta no es miembro activo de ninguna organización. Pida a un administrador que le añada."
+
+#: templates/agents/list.html
+msgid "Your agents"
+msgstr "Sus agentes"
+
+#: apps/design/actions.py
+msgid "Your colour, adjusted if needed to stay readable, live for everyone."
+msgstr "Su color, ajustado si hace falta para que sea legible, activo para todos."
+
+#: apps/access/policy.py
+msgid "Your current plan does not include this feature."
+msgstr "Su plan actual no incluye esta función."
+
+#: templates/shell/_locked_body.html
+msgid "Your plan"
+msgstr "Su plan"
+
+#: apps/access/policy.py
+msgid "Your role does not allow this action."
+msgstr "Su rol no permite esta acción."
+
+#: templates/403.html
+msgid ""
+"Your role does not include this screen. An administrator of your organization can change that."
+msgstr "Su rol no incluye esta pantalla. Un administrador de su organización puede cambiarlo."
+
+#: templates/shell/home.html
+msgid "Your tasks will appear here as modules open. Use the menu to see what is planned."
+msgstr "Sus tareas aparecerán aquí a medida que se abran los módulos. El menú muestra lo previsto."
+
+#: apps/identity/models.py
+msgid "email address"
+msgstr "correo electrónico"
+
+#: templates/agents/approvals.html
+msgid "for"
+msgstr "para"
+
+#: apps/identity/models.py
+msgid "name"
+msgstr "nombre"
+
+#: apps/tenancy/models.py
+msgid "plan"
+msgstr "plan"
+
+#: apps/tenancy/models.py
+msgid "role"
+msgstr "rol"

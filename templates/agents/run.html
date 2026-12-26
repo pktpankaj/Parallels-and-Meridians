@@ -1,0 +1,6 @@
+{% extends "app.html" %}{% load i18n %}
+{% block title %}{{ run.goal.label|default:run.goal_key }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="crumbs"><a href="{% url 'agents' %}">{% translate "Agents" %}</a></p><h1>{{ run.goal.label|default:run.goal_key }}</h1></div></div>
+{% include "agents/_run.html" %}
+{% endblock %}
