@@ -1,7 +1,15 @@
 name: CI
 
-# Manual only: automatic runs use paid minutes and need the owner's approval first.
-on: workflow_dispatch
+# Owner-approved: pull requests into main, on standard GitHub-hosted runners only. There is no
+# push trigger, so a commit on a pull request is checked once.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -41,12 +49,17 @@ jobs:
       - run: ruff check . && ruff format --check .
       - run: python scripts/messages.py check && python scripts/messages.py compile
       - run: python manage.py sync_catalogue --check
+      - run: python manage.py makemigrations --check --dry-run
       - run: pytest -n 4
       - name: Browser tests
+        timeout-minutes: 8
         run: |
           python manage.py migrate -v0
           python manage.py seed_demo --password "$E2E_PASSWORD" > /dev/null
-          celery -A config worker -B -c 2 --loglevel WARNING &
-          python manage.py runserver 127.0.0.1:8000 --noreload &
+          celery -A config worker -B -c 2 --loglevel WARNING > celery.log 2>&1 &
+          python manage.py runserver 127.0.0.1:8000 --noreload > web.log 2>&1 &
           timeout 60 sh -c 'until curl -sf http://127.0.0.1:8000/readyz; do sleep 1; done'
           npx playwright test
+      - name: Server logs
+        if: failure()
+        run: tail -n 60 celery.log web.log || true

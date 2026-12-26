@@ -65,5 +65,5 @@ Manager enters a brand colour → agent checks contrast and corrects it → draf
 - **Sign-in limits** use the address the web server sees. Behind Nginx that is the proxy until trusted proxy headers are configured (M33), so the limit is then per account. Guessing one password across many accounts is not limited yet (M02).
 - **Cache outage:** sign-in and API calls fail while Redis is down, because their limits cannot be checked. Signed-in pages keep working. Use a separate Redis for the queue to limit the impact.
 - **Approval form** identifies the step, not the exact preview shown. If a run fails and is retried while an old page is open, that page can approve the newer preview.
-- **CI** is manual and has not been run, because automatic runs cost money.
+- **CI** runs on pull requests into `main`, on standard GitHub-hosted runners, as one job. Larger runners or paid minutes need the owner's approval.
 - **Not tested:** load, screen readers by hand, Safari, Firefox.
